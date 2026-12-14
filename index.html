@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#VCRSTORY 切り抜き・ショートまとめ（非公式）</title>
+<meta name="description" content="VCR STORYの切り抜き動画・ショートを参加者名から探せる非公式ファンサイト。YouTubeへのリンク集です。">
+<style>
+:root{--pine:#23483a;--pine2:#1b382d;--red:#a52a2a;--gold:#c9a45c;--cream:#faf6ec;--paper:#fff;--ink:#2b2b28;--sub:#6f6a5e;--line:#ddd5c2}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:15px;line-height:1.55}
+a{color:var(--pine)}button,input,select{font:inherit}
+header{background:var(--pine);color:#f7efdb;border-bottom:3px solid var(--gold)}
+.hwrap{max-width:1080px;margin:0 auto;padding:18px 16px 12px}
+h1{margin:0;font-size:26px;letter-spacing:.02em}.hsub{margin:2px 0 10px;color:#d8e2d5;font-size:13px}
+.orn{color:var(--gold);font-size:13px;letter-spacing:.35em}
+nav{display:flex;gap:6px;flex-wrap:wrap}nav button{background:transparent;border:1px solid #5b7a6a;color:#f7efdb;padding:6px 14px;border-radius:3px;cursor:pointer}
+nav button.on{background:#f7efdb;color:var(--pine2);font-weight:700}
+main{max-width:1080px;margin:0 auto;padding:16px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px;margin-bottom:14px}
+h2{font-size:19px;margin:0 0 8px;border-left:4px solid var(--pine);padding-left:8px}
+h2 .gold{border-bottom:2px solid var(--gold)}
+.searchrow{display:flex;gap:8px;position:relative}
+.searchrow input{flex:1;padding:11px 12px;border:1px solid #b9b09a;border-radius:3px;min-width:0}
+.btn{background:var(--red);color:#fff;border:0;border-radius:3px;padding:11px 22px;cursor:pointer;font-weight:700}
+.hint{color:var(--sub);font-size:13px;margin:8px 0 0}
+.suggest{position:absolute;top:100%;left:0;right:110px;background:#fff;border:1px solid var(--line);z-index:20;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.suggest button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #eee5d2;padding:10px 12px;cursor:pointer;min-height:52px}
+.suggest button:hover{background:var(--cream)}.suggest .meta{color:var(--sub);font-size:12px;white-space:nowrap}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.filters label{font-size:12px;color:var(--sub);display:flex;flex-direction:column;gap:3px}
+.filters select{padding:7px;border:1px solid #b9b09a;border-radius:3px;background:#fff}
+.count{margin-left:auto;font-weight:700}.reset{background:none;border:0;color:var(--red);cursor:pointer;text-decoration:underline}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.card.short{max-width:240px}
+.thumb{display:block;position:relative;background:#222}.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.card.short .thumb img{aspect-ratio:9/13}
+.badge{position:absolute;top:6px;left:6px;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:2px}
+.badge.clip{background:var(--red)}.badge.shortb{background:var(--pine)}
+.dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;padding:1px 6px;border-radius:2px}
+.cbody{padding:9px 11px 11px;display:flex;flex-direction:column;gap:5px;flex:1}
+.title{font-weight:700;color:var(--ink);text-decoration:none;font-size:14px}.title:hover{text-decoration:underline}
+.meta2{color:var(--sub);font-size:12px}
+.cast{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
+.chip{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer;color:var(--pine2)}
+.chip:hover{border-color:var(--gold)}.chip.on{background:var(--pine);color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:4px;padding:11px 13px;cursor:pointer;text-align:left;width:100%}
+.pcard:hover{border-color:var(--gold)}.pname{font-weight:700;font-size:16px}.pread{color:var(--sub);font-size:12px}
+.tabs{display:flex;gap:6px;margin:10px 0}.tabs button{border:1px solid var(--line);background:#fff;padding:6px 16px;border-radius:3px;cursor:pointer}
+.tabs button.on{background:var(--pine);color:#fff;font-weight:700}
+footer{max-width:1080px;margin:0 auto;padding:8px 16px 32px;color:var(--sub);font-size:12px}
+.empty{background:#fff;border:1px dashed var(--line);padding:28px;text-align:center;color:var(--sub)}
+@media(max-width:640px){
+ .hwrap{padding:12px 12px 10px}h1{font-size:20px}.hsub{display:none}.orn{display:none}
+ main{padding:10px}.panel{padding:11px}.hint{display:none}
+ .grid{grid-template-columns:1fr 1fr;gap:8px}.card.clip{grid-column:1/-1}.card.short{max-width:none}
+ .pgrid{grid-template-columns:1fr 1fr;gap:8px}.suggest{right:0}.btn{padding:11px 14px}
+ nav button{padding:6px 10px;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header><div class="hwrap">
+<div class="orn">❄ ● ❄ ● ❄</div>
+<h1>#VCRSTORY 切り抜き・ショートまとめ</h1>
+<p class="hsub">参加者名から探せる非公式ファンサイト（YouTubeへのリンク集）</p>
+<nav>
+<button id="nav-videos" onclick="show('videos')">動画を探す</button>
+<button id="nav-people" onclick="show('people')">参加者から探す</button>
+<button id="nav-about" onclick="show('about')">このサイトについて</button>
+</nav></div></header>
+<main>
+<section id="view-videos">
+ <div class="panel">
+  <h2><span class="gold">動画を探す</span></h2>
+  <div class="searchrow">
+   <input id="q" type="search" placeholder="参加者名・タイトルで検索" autocomplete="off" oninput="suggest(this.value)" onkeydown="if(event.key==='Enter'){hideSug();render()}">
+   <button class="btn" onclick="hideSug();render()">検索</button>
+   <div class="suggest" id="sug" style="display:none"></div>
+  </div>
+  <p class="hint">参加者名は読み・愛称・ローマ字でも検索できます。入力すると参加者候補が出ます。</p>
+ </div>
+ <div class="panel filters">
+  <label>種別<select id="f-type" onchange="render()"><option value="">すべて</option><option>切り抜き</option><option>ショート</option></select></label>
+  <label>Day<select id="f-day" onchange="render()"><option value="">すべて</option></select></label>
+  <label>長さ<select id="f-len" onchange="render()"><option value="">すべて</option><option value="s">1分未満</option><option value="m">1〜10分</option><option value="l">10〜30分</option><option value="xl">30分以上</option></select></label>
+  <label>並び順<select id="f-sort" onchange="render()"><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option><option value="short">短い順</option></select></label>
+  <span class="count" id="count"></span>
+  <button class="reset" onclick="resetFilters()">条件リセット</button>
+ </div>
+ <div class="grid" id="grid"></div>
+</section>
+
+<section id="view-people" style="display:none">
+ <div class="panel">
+  <h2><span class="gold">参加者から探す</span></h2>
+  <div class="searchrow">
+   <input id="pq" type="search" placeholder="参加者名・読み・愛称で検索" autocomplete="off" oninput="renderPeople()">
+  </div>
+  <p class="hint">名前の漢字が分からなくても、読みや愛称で探せます。</p>
+ </div>
+ <div class="panel filters">
+  <label>所属<select id="f-affil" onchange="renderPeople()"><option value="">すべて</option></select></label>
+  <span class="count" id="pcount"></span>
+ </div>
+ <div class="pgrid" id="pgrid"></div>
+</section>
+
+<section id="view-person" style="display:none">
+ <button class="reset" onclick="show('people')">← 参加者一覧へ戻る</button>
+ <div class="panel" id="person-head" style="margin-top:10px"></div>
+ <div class="tabs" id="person-tabs">
+  <button data-t="" class="on" onclick="personTab(this)">すべて</button>
+  <button data-t="切り抜き" onclick="personTab(this)">切り抜き</button>
+  <button data-t="ショート" onclick="personTab(this)">ショート</button>
+ </div>
+ <div class="grid" id="person-grid"></div>
+</section>
+
+<section id="view-about" style="display:none">
+ <div class="panel">
+  <h2><span class="gold">このサイトについて</span></h2>
+  <p>本サイトは、VCR STORYの切り抜き動画・ショートを参加者名から探しやすくするための<strong>非公式ファンサイト</strong>です。公式とは関係ありません。</p>
+  <p>動画は再アップロードしておらず、すべてYouTubeへのリンクです。サムネイルもYouTubeのものを利用しています。</p>
+  <p>掲載基準：60分を超える動画は掲載しません。切り抜きを禁止している参加者については、本人視点由来の切り抜きは掲載しません（他者視点に登場するものは掲載する場合があります）。</p>
+  <p>掲載の削除・修正のご依頼は、管理者のX（<a href="https://x.com/e0gamexxx" target="_blank" rel="noopener">@e0gamexxx</a>）までご連絡ください。確認のうえ速やかに対応します。</p>
+  <p class="meta2" id="about-meta"></p>
+ </div>
+</section>
+</main>
+<footer>#VCRSTORY 切り抜き・ショートまとめ（非公式ファンサイト）</footer>
+<script>
+let DATA={
+ "videos": [
+  {
+   "id": "c8MeaI-0JO0",
+   "url": "https://www.youtube.com/watch?v=c8MeaI-0JO0",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ギルくん",
+    "たかやスペシャル"
+   ],
+   "title": "【VCR STORY】たかやスペシャルに指名され、警察署長に就任するギル【 ギルくん / GTA5 】",
+   "channel": "ギルくん",
+   "dur": 2034
+  },
+  {
+   "id": "3NdVWBiOwlM",
+   "url": "https://www.youtube.com/watch?v=3NdVWBiOwlM",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "柊ツルギ",
+    "ボドカ"
+   ],
+   "title": "【VCR STORY】大悪口界隈のローレンにツボって今年一の笑いが出るツルギ【ローレン にじさんじ 切り抜き】",
+   "channel": "FPS切り抜きボット【ローレン・イロアス】",
+   "dur": 1520
+  },
+  {
+   "id": "1OoAWDa15IQ",
+   "url": "https://www.youtube.com/watch?v=1OoAWDa15IQ",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "イブラヒム",
+    "わきを",
+    "千燈ゆうひ",
+    "歌衣メイカ"
+   ],
+   "title": "【VCR STORY】パチスロVCR店長イブラヒム開店前準備/オリジナル台熱血コヴァ校を試打・ガチすぎる従業員面接【にじさんじ切り抜き/イブラヒム/わきを/千燈ゆうひ/歌衣メイカ/GTA】",
+   "channel": "VTuver切り抜き隊",
+   "dur": 2367
+  },
+  {
+   "id": "ESM1nWOpokc",
+   "url": "https://www.youtube.com/watch?v=ESM1nWOpokc",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "小森めと",
+    "藍沢エマ",
+    "紫宮るな",
+    "空澄セナ",
+    "かみと",
+    "イブラヒム"
+   ],
+   "title": "【VCR STORY#1】 ドパトークで共感し合う小森めとたちｗ【小森めと/藍沢エマ/紫宮るな/空澄セナ/かみと/イブラヒム/ぶいすぽ/切り抜き 】",
+   "channel": "ぶい玉手箱【にじさんじ・ぶいすぽ】",
+   "dur": 964
+  },
+  {
+   "id": "-Q06zAuKtuQ",
+   "url": "https://www.youtube.com/watch?v=-Q06zAuKtuQ",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "かみと",
+    "SHAKA",
+    "兎咲ミミ"
+   ],
+   "title": "最速でプール清掃員になるも、因縁のライバルに遭遇してしまう元1位プロ清掃員Kamito【シヴァちゃんねる/SHAKA/兎咲ミミ】【VCR STORY】【かみと切り抜き】",
+   "channel": "KAMIto神クリップ【公認】",
+   "dur": 2840
+  },
+  {
+   "id": "Ed9aodoYKEc",
+   "url": "https://www.youtube.com/watch?v=Ed9aodoYKEc",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "椎名唯華",
+    "笹木咲",
+    "けっつん",
+    "アステル・レダ"
+   ],
+   "title": "【VCR STORY】さくゆいさすがベテラン初めての犯罪からチェイスまでなんとか乗り切る2人【椎名唯華/笹木咲/けっつん/アステル・レダ/にじさんじ/切り抜き】",
+   "channel": "深夜の切り抜き定食",
+   "dur": 1145
+  },
+  {
+   "id": "GaBAUO-Ts4k",
+   "url": "https://www.youtube.com/watch?v=GaBAUO-Ts4k",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "エクス・アルビオ",
+    "ぺいんと"
+   ],
+   "title": "【VCR STORY】いろんな意味で初日とは思えない日を過ごすエビオ【エクス・アルビオ/ぺいんと/にじさんじ/切り抜き】",
+   "channel": "かに",
+   "dur": 1900
+  },
+  {
+   "id": "o3POaBw2_Jo",
+   "url": "https://www.youtube.com/watch?v=o3POaBw2_Jo",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "千燈ゆうひ",
+    "イブラヒム"
+   ],
+   "title": "【VCR STORY】JKなのに好きな台が渋すぎる千燈ゆうひとノンデリなイブラヒム【にじさんじ/切り抜き/イブラヒム】",
+   "channel": "ニコル",
+   "dur": 1965
+  },
+  {
+   "id": "NT8eX-EXRFU",
+   "url": "https://www.youtube.com/watch?v=NT8eX-EXRFU",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "叶",
+    "SHAKA",
+    "一ノ瀬うるは",
+    "白波らむね",
+    "狂蘭メロコ"
+   ],
+   "title": "【まとめ】中村悠一を知らない２人に爆笑する叶と釈迦ｗｗｗ（叶のVCRSTORY初日）ｗｗｗ【にじさんじ切り抜き/叶/一ノ瀬うるは/白波らむね/釈迦/メロコ/VCRSTORY】",
+   "channel": "白瀬",
+   "dur": 1732
+  },
+  {
+   "id": "-CRFqNgHXW4",
+   "url": "https://www.youtube.com/watch?v=-CRFqNgHXW4",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "叶",
+    "SHAKA",
+    "一ノ瀬うるは",
+    "白波らむね",
+    "中村悠一"
+   ],
+   "title": "【まとめ】中村悠一にナイフで刺される叶くんｗｗｗｗ【切り抜き/叶/釈迦/一ノ瀬うるは/白波らむね/中村悠一/#VCRSTORY】",
+   "channel": "切り抜きチャンネル",
+   "dur": 1479
+  },
+  {
+   "id": "Ht1Y93Oqi_A",
+   "url": "https://www.youtube.com/watch?v=Ht1Y93Oqi_A",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "叶",
+    "SHAKA",
+    "一ノ瀬うるは",
+    "白波らむね",
+    "狂蘭メロコ"
+   ],
+   "title": "【まとめ】新しい街でも釈迦に会う叶、今回は一味違うキャラクリに爆笑、唐突に一ノ瀬にマゾか聞き始めるメロコ、困惑する叶ｗｗ【切り抜き/叶/釈迦/一ノ瀬うるは/白波らむね/狂蘭メロコ/#VCRSTORY】",
+   "channel": "V宝庫",
+   "dur": 1484
+  },
+  {
+   "id": "jObfnYzWWgA",
+   "url": "https://www.youtube.com/watch?v=jObfnYzWWgA",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "叶",
+    "SHAKA",
+    "英リサ",
+    "中村悠一",
+    "白波らむね",
+    "一ノ瀬うるは",
+    "狂蘭メロコ"
+   ],
+   "title": "VIVANTごっこでベキ役にされるSHAKA、子持ちママRPをしながら人質になる英リサ、中村悠一に五条悟をお願いするらむち＆驚愕する一ノ瀬に焦る叶w【にじさんじ/切り抜き/叶/狂蘭メロコ/VCR】",
+   "channel": "にじかな【にじさんじ叶】",
+   "dur": 1913
+  },
+  {
+   "id": "QADZw0ZK6pk",
+   "url": "https://www.youtube.com/watch?v=QADZw0ZK6pk",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "常闇トワ",
+    "中村悠一",
+    "蛇足"
+   ],
+   "title": "【ホロライブ切り抜き/常闇トワ】フブちゃんがお世話に・・・声優の中村さんと出会うトワ様と偽物と疑う立川さんに爆笑するトワ様のVCR STORY1日目ここ好きまとめ",
+   "channel": "ホロライブ面白シーン切り抜きチャンネル【ホロクリップ】",
+   "dur": 1435
+  },
+  {
+   "id": "pje1hwUISZs",
+   "url": "https://www.youtube.com/watch?v=pje1hwUISZs",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "不破湊",
+    "蛇足",
+    "中村悠一",
+    "夕霧レイ",
+    "そあら",
+    "ぷるる"
+   ],
+   "title": "不破湊「ごめんなさい！射撃の天才だった！」アニキ蛇足を撃って大惨事に【にじさんじ／VCR STORY】",
+   "channel": "ぷみゃっち切り抜き",
+   "dur": 2271
+  },
+  {
+   "id": "_5Td7pWB02E",
+   "url": "https://www.youtube.com/watch?v=_5Td7pWB02E",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "英リサ",
+    "兎咲ミミ",
+    "かみと",
+    "中村悠一"
+   ],
+   "title": "【VCR STORY】初日に全力でシンママRPをするぶっさん/五条悟役の中村悠一さんに会う呪術キッズたち【英リサ/兎咲ミミ/かみと/ぶいすぽ/GTA5/切り抜き】",
+   "channel": "ぶいすぽ暮らし",
+   "dur": 918
+  },
+  {
+   "id": "9UaOZAkWltw",
+   "url": "https://www.youtube.com/watch?v=9UaOZAkWltw",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "しろまんた",
+    "Mondo",
+    "叶",
+    "VanilLa"
+   ],
+   "title": "【VCRSTORY】Mondoと初日から激しいバトルをするしろまんた/叶たちとの計画/バニラがモテる理由【しろまんた/GTA】",
+   "channel": "限界切り抜きチャンネル【VTuber切り抜き】",
+   "dur": 2526
+  },
+  {
+   "id": "9EKWBxA2yyY",
+   "url": "https://www.youtube.com/watch?v=9EKWBxA2yyY",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "エクス・アルビオ",
+    "ぺいんと",
+    "ローレン・イロアス"
+   ],
+   "title": "【VCRSTORY1日目】過去のギャング解散がトラウマになり過ぎてるエビオ【にじさんじ/切り抜き/エクス・アルビオ/ぺいんと/ローレン/VCRGTA4】",
+   "channel": "びーの【にじさんじ切り抜き】",
+   "dur": 1666
+  },
+  {
+   "id": "65F_NSe3Rkw",
+   "url": "https://www.youtube.com/watch?v=65F_NSe3Rkw",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "兎咲ミミ",
+    "英リサ"
+   ],
+   "title": "子育てRP(ロールプレイ)でのダル絡みや嘘が下手すぎるリサちゃんに爆笑するみみたやw【兎咲ミミ/英リサ/ぶいすぽ切り抜き/VCR STORY】",
+   "channel": "フロル【切り抜き】",
+   "dur": 2060
+  },
+  {
+   "id": "cnhw6_Me63w",
+   "url": "https://www.youtube.com/watch?v=cnhw6_Me63w",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "花芽なずな",
+    "橘ひなの",
+    "一ノ瀬うるは",
+    "SHAKA",
+    "叶",
+    "VanilLa",
+    "Mondo"
+   ],
+   "title": "VCR STORY初日 警察初心者講習会の担当したり、かつての警察仲間の叶さん達と撃ち合いする花芽なずな【切り抜き/花芽なずな/橘ひなの/一ノ瀬うるは/釈迦/叶/バニラ/mondo/ぶいすぽ/GTA】",
+   "channel": "ぶいとくっ!2",
+   "dur": 562
+  },
+  {
+   "id": "YnwQuIdH_9I",
+   "url": "https://www.youtube.com/watch?v=YnwQuIdH_9I",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "椎名唯華",
+    "笹木咲",
+    "けっつん"
+   ],
+   "title": "【VCR STORY】再来！さくゆい＆けっつんの悪行GTA【にじさんじ/椎名唯華/笹木咲】",
+   "channel": "K3.",
+   "dur": 1439
+  },
+  {
+   "id": "3XI1Y8sfN5I",
+   "url": "https://www.youtube.com/watch?v=3XI1Y8sfN5I",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "橘ひなの",
+    "たかやスペシャル",
+    "AlphaAzur"
+   ],
+   "title": "【VCR STORY】AlphaAzurに晒されるたかやスペシャルに笑いが止まらないひなーのwww【切り抜き 橘ひなの / ぶいすぽっ】",
+   "channel": "みんなの日常【ぶいすぽ切り抜き】",
+   "dur": 995
+  },
+  {
+   "id": "slyGeBWdqyw",
+   "url": "https://www.youtube.com/watch?v=slyGeBWdqyw",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "おおはらMEN",
+    "ハユン",
+    "蝶屋はなび"
+   ],
+   "title": "街イチの金持ちを目指すはずが初日から命懸けのおおはらMENが面白すぎたw【ドズル社/切り抜き】【おおはらMEN】 #VCRSTORY",
+   "channel": "ドズル社食堂 【ドズル社切り抜き】",
+   "dur": 1122
+  },
+  {
+   "id": "FS3mpP4zWek",
+   "url": "https://www.youtube.com/watch?v=FS3mpP4zWek",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "山黒音玄",
+    "ぺいんと",
+    "SHAKA",
+    "けんき"
+   ],
+   "title": "【VCR STORY】INした瞬間にペン兄と再会したり、釈迦と一緒にけんきをいじったりする山黒音玄【山黒音玄/あおぎり高校/切り抜き】",
+   "channel": "あおぎり高校きりぬき部【切り抜き】",
+   "dur": 2030
+  },
+  {
+   "id": "mLLC_QZjftI",
+   "url": "https://www.youtube.com/watch?v=mLLC_QZjftI",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "あじゃ",
+    "神楽めあ"
+   ],
+   "title": "[VCR STORY] Kagura Mea finally appears on VCR and immediately asks Aja for money lol [Akarinn/Kag...",
+   "channel": "あじゃ",
+   "dur": 848
+  },
+  {
+   "id": "17v4sKO2LLU",
+   "url": "https://www.youtube.com/watch?v=17v4sKO2LLU",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ととみっくす",
+    "ありさか",
+    "VanilLa",
+    "きなこ"
+   ],
+   "title": "【面白まとめ】弟子との再会・大物のために警察を辞めようとするととみっくすのVCRstory【ととみっくす/ありさか/バニラ/きなこ/切り抜き 】",
+   "channel": "【公認】ととクリップ【切り抜きCH】",
+   "dur": 1404
+  },
+  {
+   "id": "m4WsVwuoECk",
+   "url": "https://www.youtube.com/watch?v=m4WsVwuoECk",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "SHAKA",
+    "エクス・アルビオ",
+    "ボドカ",
+    "柊ツルギ"
+   ],
+   "title": "【切り抜き】新人が多いと聞いてたが知り合いしかおらず笑いが止まらないローレンのスタートダッシュ【にじさんじ / 釈迦 / エクスアルビオ / ボドカ / 柊ツルギ / #VCRSTORY】",
+   "channel": "白だし【にじさんじ切り抜き】",
+   "dur": 802
+  },
+  {
+   "id": "vsBRK1tUOM0",
+   "url": "https://www.youtube.com/watch?v=vsBRK1tUOM0",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "一ノ瀬うるは",
+    "SHAKA",
+    "中村悠一"
+   ],
+   "title": "Nose-san accidentally makes a slip of the tongue and gets called out by Yuichi Nakamura LOL & Nos...",
+   "channel": "ぶいすぽっ!の名シーン切り抜き",
+   "dur": 1096
+  },
+  {
+   "id": "_aMR4s5EIr0",
+   "url": "https://www.youtube.com/watch?v=_aMR4s5EIr0",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "銀城サイネ",
+    "rpr",
+    "橘ひなの"
+   ],
+   "title": "【GTA5】ひなーのの助言でrprに英語バトルを仕掛ける銀城サイネ【ぶいすぽ/銀城サイネ/切抜き】",
+   "channel": "[切り抜き]銀城劇場",
+   "dur": 1977
+  },
+  {
+   "id": "Fm0JhiCaIiw",
+   "url": "https://www.youtube.com/watch?v=Fm0JhiCaIiw",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "叶",
+    "エクス・アルビオ",
+    "魔界ノりりむ",
+    "不破湊",
+    "椎名唯華",
+    "笹木咲",
+    "小柳ロウ",
+    "イブラヒム"
+   ],
+   "title": "【VCR STORY 1日目】にじさんじ勢9人の初日まとめ｜強盗・裏切り・アイス屋大爆発【ローレン/叶/エビオ/りりむ/不破湊/椎名唯華/笹木咲/小柳ロウ/イブラヒム】",
+   "channel": "にじ切り抜き便【にじさんじ切り抜き】",
+   "dur": 1598
+  },
+  {
+   "id": "OjJ_oksHHFc",
+   "url": "https://www.youtube.com/watch?v=OjJ_oksHHFc",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "酒寄颯馬",
+    "たかやスペシャル"
+   ],
+   "title": "【VCR STORY Day1】透明バグに困惑するたかやスペシャルに爆笑する酒寄颯馬 【切り抜き/酒寄颯馬/にじさんじ 】",
+   "channel": "切りっくま【にじさんじ切り抜き】",
+   "dur": 1029
+  },
+  {
+   "id": "7PZLCGjhUDY",
+   "url": "https://www.youtube.com/watch?v=7PZLCGjhUDY",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "かみと",
+    "薬師寺メイ",
+    "叶",
+    "神楽めあ"
+   ],
+   "title": "釣り中に出会った理系新人Vtuber\"薬師寺メイ\"に興味津々なKamitoと叶【薬師寺メイ/かなかな】【VCR STORY】【かみと切り抜き】",
+   "channel": "KAMIto神クリップ【公認】",
+   "dur": 3494
+  },
+  {
+   "id": "l5dpwXm0H6I",
+   "url": "https://www.youtube.com/watch?v=l5dpwXm0H6I",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "エクス・アルビオ",
+    "ぺいんと"
+   ],
+   "title": "[VCR STORY] Paint comes to check if various things are vegetables [Nijisanji/Ex Albio/Clip]",
+   "channel": "気分屋の切り抜き",
+   "dur": 633
+  },
+  {
+   "id": "bbpvLlNkJKk",
+   "url": "https://www.youtube.com/watch?v=bbpvLlNkJKk",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "銀城サイネ",
+    "藍沢エマ"
+   ],
+   "title": "Saine fell for the oldest trick of the book [Ginjo Saine | Vspo]",
+   "channel": "Toshiizo -Gumi",
+   "dur": 146
+  },
+  {
+   "id": "Hs0GFbvlE5k",
+   "url": "https://www.youtube.com/watch?v=Hs0GFbvlE5k",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "橘ひなの",
+    "銀城サイネ",
+    "rpr",
+    "神楽めあ",
+    "関優太",
+    "一ノ瀬うるは",
+    "SHAKA"
+   ],
+   "title": "英語でレスバするサイネとrprに爆笑、牢屋内で言い合うめあとあかりんに動揺する関優太や爆笑するひなーの、のせさんのキャラクリをいじる釈迦にツッコむひなーのｗｗ【VCR STORY/橘ひなの/ぶいすぽ】",
+   "channel": "ぶいすぽ倉庫",
+   "dur": 2760
+  },
+  {
+   "id": "40TppkkUaLw",
+   "url": "https://www.youtube.com/watch?v=40TppkkUaLw",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "不破湊",
+    "中村悠一"
+   ],
+   "title": "【VCR STORY 1日目】中村さんと二人で面接話をするふわっち【不破湊 にじさんじ切り抜き】",
+   "channel": "めじの【Vtuber応援隊】",
+   "dur": 1056
+  },
+  {
+   "id": "II6n6MWIMPc",
+   "url": "https://www.youtube.com/watch?v=II6n6MWIMPc",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "小柳ロウ",
+    "ralph"
+   ],
+   "title": "【VCR STORY 1日目】誰よりも早くお花摘みする警察のラルフさんに爆笑する小柳ロウw【にじさんじ切り抜き】",
+   "channel": "めじの【Vtuber応援隊】",
+   "dur": 1550
+  },
+  {
+   "id": "gXZuq9owM_8",
+   "url": "https://www.youtube.com/watch?v=gXZuq9owM_8",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "一ノ瀬うるは",
+    "狂蘭メロコ",
+    "中村悠一",
+    "SHAKA",
+    "英リサ",
+    "兎咲ミミ",
+    "白波らむね",
+    "叶"
+   ],
+   "title": "とつぜん狂蘭メロコにマゾなのか聞かれ戸惑うのせさん、近くで話してた人が五条悟の声優さん中村悠一だと知って驚くのせさん【VCR STORY/一ノ瀬うるは/ぶいすぽ/切り抜き】",
+   "channel": "ぶいすぽ倶楽部【切り抜き】",
+   "dur": 2070
+  },
+  {
+   "id": "ox9sqdBwqDw",
+   "url": "https://www.youtube.com/watch?v=ox9sqdBwqDw",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "英リサ",
+    "兎咲ミミ",
+    "不破湊",
+    "ぷりっつ"
+   ],
+   "title": "初日からシンママRPで周りを困惑させながらママ友を探す英リサ、チャラ男すぎる不破湊に爆笑する英リサと兎咲ミミ【ぶいすぽ/切り抜き】#ぶいすぽ #英リサ",
+   "channel": "ぶいすぽっ!切り抜き館",
+   "dur": 711
+  },
+  {
+   "id": "LYHrf9EQX2g",
+   "url": "https://www.youtube.com/watch?v=LYHrf9EQX2g",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "一ノ瀬うるは",
+    "英リサ",
+    "中村悠一",
+    "白波らむね"
+   ],
+   "title": "強盗を始めてから人質を探す釈迦と警察まで捕まえる白波らむねに驚く一ノ瀬うるは【VCR STORY】",
+   "channel": "放課後ぶいすぽ部【ぶいすぽ切り抜き】",
+   "dur": 1000
+  },
+  {
+   "id": "09eOmLozVJ0",
+   "url": "https://www.youtube.com/watch?v=09eOmLozVJ0",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "山黒音玄",
+    "ぺいんと",
+    "SHAKA",
+    "けんき",
+    "飛良ひかり"
+   ],
+   "title": "【VCR STORY】新しい街の第1村人でぺいんとと再会する/釈迦さんとけんきさんをいじる/飛良ひかりとチェイスし撃ち勝つ/U者さんに騙されまくる山黒音玄w【あおぎり高校/切り抜き】#ぺいんと",
+   "channel": "【あおぎり高校】切り抜き隊",
+   "dur": 1511
+  },
+  {
+   "id": "Lw-6nRvO7xo",
+   "url": "https://www.youtube.com/watch?v=Lw-6nRvO7xo",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "伊波ライ",
+    "渋谷ハル"
+   ],
+   "title": "【VCR STORY】ぷよぷよ２人対戦が追加され渋ハルと対戦する伊波ライ【にじさんじ切り抜き】",
+   "channel": "めじの【Vtuber応援隊】",
+   "dur": 671
+  },
+  {
+   "id": "4gxxiUQweV8",
+   "url": "https://www.youtube.com/watch?v=4gxxiUQweV8",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "蝶屋はなび",
+    "ローレン・イロアス",
+    "柊ツルギ",
+    "ハセシン"
+   ],
+   "title": "【 VCR STORY 】ハセシンの爆速人力車を満喫するはなび、一瞬開催されたローレン＆ツルギによる蝶屋家の催しに爆笑ｗｗ【蝶屋はなび/ぶいすぽ】",
+   "channel": "チョー(ぶいすぽ切り抜き)",
+   "dur": 612
+  },
+  {
+   "id": "uA6W_HlX8aE",
+   "url": "https://www.youtube.com/watch?v=uA6W_HlX8aE",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "椎名唯華",
+    "笹木咲"
+   ],
+   "title": "【VCR STORY】お得意の2vs1でチェイス0勝の男(警察)を煽って可愛がるさくゆい【にじさんじ/椎名唯華/笹木咲】",
+   "channel": "K3.",
+   "dur": 926
+  },
+  {
+   "id": "w4aE1CMr65I",
+   "url": "https://www.youtube.com/watch?v=w4aE1CMr65I",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "柊ツルギ",
+    "ボドカ",
+    "不破湊",
+    "VanilLa",
+    "英リサ"
+   ],
+   "title": "【切り抜き】ボドカをヨイショしまくりボスとして崇める柊ツルギとローレンの大暴れが面白すぎるｗｗ【にじさんじ / 不破湊 / バニラ / 英リサ /  #VCRSTORY】",
+   "channel": "白だし【にじさんじ切り抜き】",
+   "dur": 1325
+  },
+  {
+   "id": "tUTQ-Trzhvs",
+   "url": "https://www.youtube.com/shorts/tUTQ-Trzhvs",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "イブラヒム",
+    "家入ポポ",
+    "歌衣メイカ",
+    "わきを"
+   ],
+   "title": "【切り抜き】イブポポ再会と、かつての仲間メイカちゃんがパチスロ面接に来るってよ【イブラヒム/家入ポポ/歌衣メイカ/わきを/VCRSTORY/VCRGTA/MADTOWN/NEWTOWN】",
+   "channel": "イブ伝説【ほぼ毎日】切り抜きch",
+   "dur": 78
+  },
+  {
+   "id": "U__LbKtyHuk",
+   "url": "https://www.youtube.com/shorts/U__LbKtyHuk",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "柊ツルギ",
+    "ボドカ"
+   ],
+   "title": "【VCR STORY】ボドカを探しながらボロクソに言う柊ツルギとローレン【ローレン/柊ツルギ/ボドカ/にじさんじ/切り抜き】",
+   "channel": "切り抜き動画保管庫",
+   "dur": 166
+  },
+  {
+   "id": "U1308cgirFw",
+   "url": "https://www.youtube.com/shorts/U1308cgirFw",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "エクス・アルビオ",
+    "Mainy",
+    "Mondo",
+    "Pepper"
+   ],
+   "title": "【VCRSTORY】Mainy、Mondo、Pepperに追われ伝説になりたい雪だるま #エクスアルビオ #にじさんじ #vcrstory",
+   "channel": "んふふ 切り抜き",
+   "dur": 59
+  },
+  {
+   "id": "sF4JT7vllfk",
+   "url": "https://www.youtube.com/shorts/sF4JT7vllfk",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "イブラヒム",
+    "AlphaAzur"
+   ],
+   "title": "【#vcrstory】会った瞬間にファンボが顔を出すAlphaAzur【にじさんじ切り抜き】#イブラヒム #alphaazur #ころん #shorts",
+   "channel": "ピーマン【にじさんじ切り抜き】",
+   "dur": 52
+  },
+  {
+   "id": "EPW__nVrlzo",
+   "url": "https://www.youtube.com/shorts/EPW__nVrlzo",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "イブラヒム",
+    "千燈ゆうひ",
+    "如月れん",
+    "白雪レイド"
+   ],
+   "title": "【#vcrstory】1人だけパチスロへの熱がおかしい高校生(?)【にじさんじ切り抜き】#イブラヒム #千橙ゆうひ #如月れん #白雪レイド #shorts",
+   "channel": "ピーマン【にじさんじ切り抜き】",
+   "dur": 73
+  },
+  {
+   "id": "Nqpyt7bp-9k",
+   "url": "https://www.youtube.com/shorts/Nqpyt7bp-9k",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "叶",
+    "一ノ瀬うるは"
+   ],
+   "title": "【VCR STORY】そこまでは言ってない【にじさんじ切り抜き/叶/一ノ瀬うるは】",
+   "channel": "MUZOU",
+   "dur": 19
+  },
+  {
+   "id": "rAmxSszWUaY",
+   "url": "https://www.youtube.com/shorts/rAmxSszWUaY",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "エクス・アルビオ",
+    "Mondo"
+   ],
+   "title": "【VCR STORY】上手すぎたMondoの一撃【にじさんじ切り抜き/エクス・アルビオ】",
+   "channel": "MUZOU",
+   "dur": 50
+  },
+  {
+   "id": "gFruDtkT3Jk",
+   "url": "https://www.youtube.com/shorts/gFruDtkT3Jk",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ぷりっつ",
+    "あっきぃ",
+    "アマル"
+   ],
+   "title": "【#VCRSTORY／#切り抜き】スト鯖でも身内ネタで盛り上がる配信者w #ぷりっつ #あっきぃ #アマル",
+   "channel": "Lv16🌙",
+   "dur": 47
+  },
+  {
+   "id": "ZbKet-WmeiY",
+   "url": "https://www.youtube.com/shorts/ZbKet-WmeiY",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "魔界ノりりむ",
+    "ローレン・イロアス",
+    "柊ツルギ"
+   ],
+   "title": "ツルギの話でウケすぎて録音を疑われるりりむ【にじさんじ切り抜き】#shorts",
+   "channel": "福神漬【VTuber切り抜き】",
+   "dur": 75
+  },
+  {
+   "id": "WT94tWnqcdg",
+   "url": "https://www.youtube.com/shorts/WT94tWnqcdg",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "一ノ瀬うるは",
+    "白波らむね",
+    "中村悠一",
+    "叶",
+    "SHAKA"
+   ],
+   "title": "正体を知らずに中村悠一と会話していた一ノ瀬うるはと白波らむね【ぶいすぽ/切り抜き】",
+   "channel": "ぶい玉手箱【にじさんじ・ぶいすぽ】",
+   "dur": 57
+  },
+  {
+   "id": "50x0HNEvipw",
+   "url": "https://www.youtube.com/shorts/50x0HNEvipw",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "柊ツルギ",
+    "ボドカ"
+   ],
+   "title": "ツルギにここぞとばかりに煽り返すローレン・イロアス【にじさんじ/柊ツルギ/ボドカ/VCR STORY】#にじさんじ #にじさんじ切り抜き",
+   "channel": "もも",
+   "dur": 45
+  },
+  {
+   "id": "C0bripFvqhg",
+   "url": "https://www.youtube.com/shorts/C0bripFvqhg",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "叶",
+    "中村悠一",
+    "一ノ瀬うるは",
+    "白波らむね",
+    "SHAKA"
+   ],
+   "title": "中村悠一を知らない一ノ瀬とらむちにヒヤヒヤする叶ｗ【叶/中村悠一/一ノ瀬うるは/白波らむね/釈迦】 #叶 #VCRSTORY #にじさんじ #切り抜き #gta5",
+   "channel": "クロネコ「切り抜きチャンネル」",
+   "dur": 54
+  },
+  {
+   "id": "0jgHSzBEykU",
+   "url": "https://www.youtube.com/shorts/0jgHSzBEykU",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "橘ひなの",
+    "たかやスペシャル"
+   ],
+   "title": "初心者なのに初心者講座の音頭をとるたかやスペシャルに爆笑するひなーの【橘ひなの/ぶいすぽ/切り抜き】",
+   "channel": "V切り抜き観測所",
+   "dur": 42
+  },
+  {
+   "id": "XCdOQ0aV-OM",
+   "url": "https://www.youtube.com/shorts/XCdOQ0aV-OM",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "一ノ瀬うるは",
+    "中村悠一"
+   ],
+   "title": "中村悠一の職業を聞いて驚く一ノ瀬うるは【ぶいすぽ/切り抜き/一ノ瀬うるは】",
+   "channel": "edoちゃん【VTuber切り抜き】",
+   "dur": 35
+  },
+  {
+   "id": "axHzGjl1iY8",
+   "url": "https://www.youtube.com/shorts/axHzGjl1iY8",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ぷりっつ",
+    "橘ひなの",
+    "アマル"
+   ],
+   "title": "ひなのさんにちょっかい出すぷりっつ【切り抜き】#vcrstory #ぷりっつ #橘ひなの #stprclip #amptak",
+   "channel": "ゆずぽんず",
+   "dur": 37
+  },
+  {
+   "id": "dDx9GMfx-tc",
+   "url": "https://www.youtube.com/shorts/dDx9GMfx-tc",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "柊ツルギ",
+    "歌衣メイカ"
+   ],
+   "title": "ボドカの悪口で爆笑するローレン＆ツルギ【にじさんじ切り抜き】#shorts",
+   "channel": "福神漬【VTuber切り抜き】",
+   "dur": 57
+  },
+  {
+   "id": "wKGBMmtywZI",
+   "url": "https://www.youtube.com/shorts/wKGBMmtywZI",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "白波らむね",
+    "叶",
+    "SHAKA",
+    "一ノ瀬うるは",
+    "中村悠一"
+   ],
+   "title": "無敵すぎる白波らむねに戸惑う叶と釈迦www【ぶいすぽ/切り抜き/一ノ瀬うるは/中村悠一/VCRSTORY】",
+   "channel": "ぶいぬきっ!【ぶいすぽ切り抜き】",
+   "dur": 29
+  },
+  {
+   "id": "WMwg-HCSt8A",
+   "url": "https://www.youtube.com/shorts/WMwg-HCSt8A",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "橘ひなの",
+    "神楽めあ",
+    "夢野あかり",
+    "うるか",
+    "とおこ"
+   ],
+   "title": "VCRに参加する前に三者面談をしていた神楽めあに爆笑する橘ひなの #shorts #橘ひなの #神楽めあ #夢野あかり #うるか #とおこ #VCRSTORY #ぶいすぽ",
+   "channel": "きっとカット",
+   "dur": 110
+  },
+  {
+   "id": "brDEBB8A14k",
+   "url": "https://www.youtube.com/shorts/brDEBB8A14k",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "藍沢エマ",
+    "内田雄馬"
+   ],
+   "title": "声優の内田雄馬さんに会うエマたそ #藍沢エマ #vcrstory #ぶいすぽ #切り抜き",
+   "channel": "ぶいすぽ暮らし",
+   "dur": 57
+  },
+  {
+   "id": "NKP7bTa9fU8",
+   "url": "https://www.youtube.com/shorts/NKP7bTa9fU8",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "一ノ瀬うるは",
+    "白波らむね",
+    "中村悠一",
+    "SHAKA",
+    "叶"
+   ],
+   "title": "中村悠一が五条悟の声優だと知って驚愕する一ノ瀬うるはと白波らむね【ぶいすぽ/切り抜き/一ノ瀬うるは/中村悠一/白波らむね/釈迦/叶/VCR STORY】",
+   "channel": "ぶいぶいショート",
+   "dur": 44
+  },
+  {
+   "id": "AsHL54ig-qQ",
+   "url": "https://www.youtube.com/shorts/AsHL54ig-qQ",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "英リサ",
+    "ボドカ",
+    "リグゼ",
+    "兎咲ミミ"
+   ],
+   "title": "子供を盾にして生きようとする英リサに驚愕するボドカとリグゼと兎咲ミミ【ぶいすぽ/切り抜き/英リサ/ボドカ/リグゼ/兎咲ミミ/VCR STORY】",
+   "channel": "ぶいぶいショート",
+   "dur": 36
+  },
+  {
+   "id": "t5RlpIGQwYM",
+   "url": "https://www.youtube.com/shorts/t5RlpIGQwYM",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "小柳ロウ",
+    "ralph",
+    "BobSappAim"
+   ],
+   "title": "花摘みがバレて苦しい言い訳をするralphに笑ってしまう小柳ロウ【にじさんじ/切り抜き/BobSappAim /VCR STORY】",
+   "channel": "べべこ【にじさんじ切り抜き】",
+   "dur": 22
+  },
+  {
+   "id": "BiqCogsHbWQ",
+   "url": "https://www.youtube.com/shorts/BiqCogsHbWQ",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "イブラヒム",
+    "家入ポポ",
+    "わきを"
+   ],
+   "title": "イブポポの邂逅 #にじさんじ #切り抜き #イブラヒム #ぽぽ #わきお #VCR",
+   "channel": "パトシリア",
+   "dur": 24
+  },
+  {
+   "id": "WSNls1QjShk",
+   "url": "https://www.youtube.com/shorts/WSNls1QjShk",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "イブラヒム",
+    "千燈ゆうひ",
+    "如月れん",
+    "白雪レイド"
+   ],
+   "title": "パチスロ店採用面接に来た逸材と話が弾むイブラヒム【にじさんじ/切り抜き/千燈ゆうひ/如月れん/白雪レイド/VCR STORY】",
+   "channel": "ノノ【にじさんじ切り抜き】",
+   "dur": 62
+  },
+  {
+   "id": "wDP7zzqgy-g",
+   "url": "https://www.youtube.com/shorts/wDP7zzqgy-g",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "伊波ライ",
+    "叢雲カゲツ"
+   ],
+   "title": "伊波とカゲツと戯れるローレン【ローレン/ローレン切り抜き/伊波ライ/叢雲カゲツ/にじさんじ/VCR STORY 】",
+   "channel": "ざくろ【ローレン・イロアス 切り抜き】",
+   "dur": 59
+  },
+  {
+   "id": "SJxYfj6UzBQ",
+   "url": "https://www.youtube.com/shorts/SJxYfj6UzBQ",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "エクス・アルビオ",
+    "魔界ノりりむ"
+   ],
+   "title": "【#VCR STORY】安定のりりむとエビオ【エクス・アルビオ/魔界ノりりむ】#にじさんじ切り抜き",
+   "channel": "切り抜きますキャット【にじさんじ切り抜き】",
+   "dur": 30
+  },
+  {
+   "id": "hUsD9ht9NTM",
+   "url": "https://www.youtube.com/shorts/hUsD9ht9NTM",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "橘ひなの",
+    "神楽めあ",
+    "うるか",
+    "夢野あかり"
+   ],
+   "title": "\"不同意\"で神楽めあの連帯保証人になってしまったうるかとひなーのw【橘ひなの/切り抜き/ぶいすぽ】",
+   "channel": "近所の切り抜き屋",
+   "dur": 67
+  },
+  {
+   "id": "i4Vtd0ppKLM",
+   "url": "https://www.youtube.com/shorts/i4Vtd0ppKLM",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "塚原大地",
+    "狂蘭メロコ",
+    "叶",
+    "白波らむね"
+   ],
+   "title": "【VCR】メロコに「コンプラとかあるぞ?」と言わしめた大地のノータイムツッコミ【塚原大地/狂蘭メロコ/叶/白波らむね/切り抜き】#つかはらいぶ #shorts",
+   "channel": "なのch.【Vtuber切り抜き】",
+   "dur": 30
+  },
+  {
+   "id": "3tCz2VNoRlU",
+   "url": "https://www.youtube.com/shorts/3tCz2VNoRlU",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "橘ひなの",
+    "たかやスペシャル",
+    "花芽なずな"
+   ],
+   "title": "VCR初参加でもザゲりまくるたかスペに爆笑するひなーのw【橘ひなの/切り抜き/ぶいすぽ】",
+   "channel": "近所の切り抜き屋",
+   "dur": 79
+  },
+  {
+   "id": "qUwhRro129Q",
+   "url": "https://www.youtube.com/shorts/qUwhRro129Q",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "小柳ロウ",
+    "Mondo"
+   ],
+   "title": "Mondoにギミックで負けた上にいじられる小柳ロウ【にじさんじ/切り抜き/VCR STORY】",
+   "channel": "べべこ【にじさんじ切り抜き】",
+   "dur": 31
+  },
+  {
+   "id": "tOeDwGRsNek",
+   "url": "https://www.youtube.com/shorts/tOeDwGRsNek",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "千燈ゆうひ",
+    "白雪レイド",
+    "イブラヒム",
+    "如月れん"
+   ],
+   "title": "10年前のパチスロにやたらと詳しい千燈ゆうひに怯える白雪レイド【ぶいすぽ/切り抜き/千燈ゆうひ/白雪レイド/イブラヒム/如月れんVCR STORY】",
+   "channel": "ぶいぶいショート",
+   "dur": 31
+  },
+  {
+   "id": "naGVCVp8gQI",
+   "url": "https://www.youtube.com/shorts/naGVCVp8gQI",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "小森めと",
+    "藍沢エマ",
+    "ハセシン"
+   ],
+   "title": "ハセシンの声量で速くなるエッサホイ車に爆笑する藍沢エマと小森めとｗｗｗ【小森めと/藍沢エマ/ハセシン/ぶいすぽ/切り抜き/VCR STORY】",
+   "channel": "VTuber日記",
+   "dur": 62
+  },
+  {
+   "id": "_LgQsmHxwfI",
+   "url": "https://www.youtube.com/shorts/_LgQsmHxwfI",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "千燈ゆうひ",
+    "如月れん",
+    "白雪レイド",
+    "イブラヒム"
+   ],
+   "title": "パチスロに詳しい『女子高生担当』千燈ゆうひ【千燈ゆうひ/如月れん/白雪レイド/イブラヒム/ぶいすぽ/切り抜き/short/VCR STORY】",
+   "channel": "ぶいすぽチョキチョキちゃんねる(切り抜き)",
+   "dur": 59
+  },
+  {
+   "id": "g1iElVJfiZI",
+   "url": "https://www.youtube.com/shorts/g1iElVJfiZI",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "神楽めあ",
+    "夢野あかり",
+    "柊ツルギ"
+   ],
+   "title": "めあ様リスペクトノリで絡みHP入りを頼まれるローレン・イロアス【にじさんじ/切り抜き/神楽めあ/夢野あかり/柊ツルギ/VCR STORY】",
+   "channel": "ノノ【にじさんじ切り抜き】",
+   "dur": 49
+  },
+  {
+   "id": "IPf7D3-htX0",
+   "url": "https://www.youtube.com/shorts/IPf7D3-htX0",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "椎名唯華",
+    "笹木咲"
+   ],
+   "title": "【VCR STORY】完璧にシンクロするさくゆい【椎名唯華/笹木咲/にじさんじ切り抜き】",
+   "channel": "スポット",
+   "dur": 21
+  },
+  {
+   "id": "Rjt6W8_HY2g",
+   "url": "https://www.youtube.com/shorts/Rjt6W8_HY2g",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "おさでい",
+    "夜乃くろむ"
+   ],
+   "title": "【VCR STORY切り抜き】うみんぐとおさでいの戯れ #おさでい",
+   "channel": "りゅむちゃん♡",
+   "dur": 17
+  },
+  {
+   "id": "Ipow047dYcg",
+   "url": "https://www.youtube.com/shorts/Ipow047dYcg",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス"
+   ],
+   "title": "【全部盛りダイジェスト】ローレンのVCR STORY初日面白シーンまとめ【ローレン・イロアス/にじさんじ/切り抜き/VCR】",
+   "channel": "【切り抜き】ぐるぐる",
+   "dur": 149
+  },
+  {
+   "id": "yBsVOjMxpGU",
+   "url": "https://www.youtube.com/shorts/yBsVOjMxpGU",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "魔界ノりりむ",
+    "柊ツルギ"
+   ],
+   "title": "だんだん千原ジュニアになる柊ツルギに大爆笑のりりむとローレンｗ　【にじさんじ/にじさんじ切り抜き/ローレン・イロアス/魔界ノりりむ/柊ツルギ/VCR STORY】 #にじさんじ  #にじさんじ切り抜き",
+   "channel": "にじさんじ部【切り抜き】",
+   "dur": 52
+  },
+  {
+   "id": "X4QJLVsXZgY",
+   "url": "https://www.youtube.com/shorts/X4QJLVsXZgY",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "柊ツルギ",
+    "ボドカ"
+   ],
+   "title": "ボロクソに悪口言いながらボドカを探すローレンとツルギ【ローレン・イロアス/にじさんじ/切り抜き/VCR】",
+   "channel": "【切り抜き】ぐるぐる",
+   "dur": 52
+  },
+  {
+   "id": "cMDImefiIg8",
+   "url": "https://www.youtube.com/shorts/cMDImefiIg8",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "英リサ"
+   ],
+   "title": "本当に様子のおかしい英リサに困惑するローレン【ローレン・イロアス/にじさんじ/切り抜き/VCR】",
+   "channel": "【切り抜き】ぐるぐる",
+   "dur": 36
+  },
+  {
+   "id": "jlhePxBYqH8",
+   "url": "https://www.youtube.com/shorts/jlhePxBYqH8",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "ボドカ"
+   ],
+   "title": "ボドのプリズン行きのタイミングが完璧な件について【#にじさんじ切り抜き #Vtuber #shorts #ローレン #ボドカ #VCRSTORY】",
+   "channel": "れおまる【にじさんじ切り抜き】",
+   "dur": 18
+  },
+  {
+   "id": "BlJY3ygTfpk",
+   "url": "https://www.youtube.com/shorts/BlJY3ygTfpk",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "エクス・アルビオ"
+   ],
+   "title": "エビオと全く同じ理屈を持っているローレン【ローレン・イロアス/エクス・アルビオ/にじさんじ/切り抜き/VCR】",
+   "channel": "【切り抜き】ぐるぐる",
+   "dur": 41
+  },
+  {
+   "id": "JYclnpZVANQ",
+   "url": "https://www.youtube.com/shorts/JYclnpZVANQ",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "ローレン・イロアス",
+    "柊ツルギ",
+    "ボドカ",
+    "メーメントヴァニタス"
+   ],
+   "title": "想定外の事にも動じないボドカに漢を感じるローレンとツルギｗ【にじさんじ切り抜き/ローレン・イロアス/柊ツルギ/ボドカ/メーメントヴァニタス】#shorts",
+   "channel": "ぱんだ【切り抜きch】",
+   "dur": 24
+  },
+  {
+   "id": "thlo90wdyMo",
+   "url": "https://www.youtube.com/shorts/thlo90wdyMo",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "一ノ瀬うるは",
+    "中村悠一",
+    "叶"
+   ],
+   "title": "中村悠一の正体にビビる一ノ瀬ｗｗ #VCRSTORY #切り抜き #shorts",
+   "channel": "V宝庫",
+   "dur": 30
+  },
+  {
+   "id": "wBhY7QUNWgc",
+   "url": "https://www.youtube.com/shorts/wBhY7QUNWgc",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "一ノ瀬うるは",
+    "狂蘭メロコ",
+    "白波らむね",
+    "叶",
+    "SHAKA"
+   ],
+   "title": "突然メロコさんから「うるはさんってMなの？」と聞かれる一ノ瀬うるは【一ノ瀬うるは/VCR STORY/ぶいすぽ】 #shorts #一ノ瀬うるは #白波らむね #叶 #狂蘭メロコ  #shaka",
+   "channel": "ゆずしお【切り抜き】",
+   "dur": 80
+  },
+  {
+   "id": "06r726W9Jvk",
+   "url": "https://www.youtube.com/shorts/06r726W9Jvk",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "一ノ瀬うるは",
+    "白波らむね",
+    "中村悠一",
+    "叶",
+    "SHAKA"
+   ],
+   "title": "無限接近本人的冒牌？［#一ノ瀬うるは,#白波らむね,#中村悠一,#叶,#SHAKA］【VCRSTORY剪輯】",
+   "channel": "Kumo 雲",
+   "dur": 43
+  },
+  {
+   "id": "03o28uID3Z0",
+   "url": "https://www.youtube.com/shorts/03o28uID3Z0",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "橘ひなの",
+    "銀城サイネ",
+    "rpr"
+   ],
+   "title": "署内でも銀城×rprの英語レスバトルを焚き付けるひなーの【VCR STORY/橘ひなの/銀城サイネ】#shorts",
+   "channel": "ぶいGhost!!",
+   "dur": 82
+  },
+  {
+   "id": "3daE1VS29sg",
+   "url": "https://www.youtube.com/shorts/3daE1VS29sg",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "橘ひなの",
+    "ローレン・イロアス",
+    "柊ツルギ",
+    "ボドカ"
+   ],
+   "title": "ローレン、ツルギ、ボドカに轢かれてブチギレる橘ひなの【ひなーの/ぶいすぽ/切り抜き】",
+   "channel": "【ぶいすぽ切り抜き】kool",
+   "dur": 42
+  },
+  {
+   "id": "WXR9lhZ7YUg",
+   "url": "https://www.youtube.com/shorts/WXR9lhZ7YUg",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "常闇トワ",
+    "中村悠一"
+   ],
+   "title": "#VCRSTORY　偽物だと思われてた #切り抜き #常闇トワ #vcrgta",
+   "channel": "GTA Legacy Jomo",
+   "dur": 63
+  },
+  {
+   "id": "iTz92xat1ao",
+   "url": "https://www.youtube.com/shorts/iTz92xat1ao",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "常闇トワ"
+   ],
+   "title": "VCRSTORY ゴリラになった？ #常闇トワ #切り抜き #ホロライブ  #vcrgta",
+   "channel": "GTA Legacy Jomo",
+   "dur": 22
+  },
+  {
+   "id": "lTKvQ-pDBmQ",
+   "url": "https://www.youtube.com/shorts/lTKvQ-pDBmQ",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "山黒音玄",
+    "常闇トワ",
+    "望月ほぐの"
+   ],
+   "title": "【AI切り抜き】実はM寄りなトワ様と、それを傍目に聞いているねくろち【あおぎり高校/山黒音玄/常闇トワ/望月ほぐの】#shorts",
+   "channel": "【AI切り抜き】あおぎり高校_python太郎",
+   "dur": 26
+  },
+  {
+   "id": "NzJBE01KSJ8",
+   "url": "https://www.youtube.com/shorts/NzJBE01KSJ8",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "不破湊"
+   ],
+   "title": "開始早々もういる不破湊【VCR STORY DAY1】",
+   "channel": "にじ切り抜き劇場",
+   "dur": 55
+  },
+  {
+   "id": "JpGfYHxYWuw",
+   "url": "https://www.youtube.com/watch?v=JpGfYHxYWuw",
+   "type": "切り抜き",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "不破湊"
+   ],
+   "title": "知らないハゲで開始する不破湊【不破湊切り抜き にじさんじ】",
+   "channel": "にじ二度見【にじさんじ切り抜き】",
+   "dur": 190
+  },
+  {
+   "id": "ULVI0DMaEJo",
+   "url": "https://www.youtube.com/shorts/ULVI0DMaEJo",
+   "type": "ショート",
+   "day": "Day1",
+   "date": "2026-12-13",
+   "cast": [
+    "白波らむね",
+    "一ノ瀬うるは",
+    "中村悠一",
+    "叶",
+    "SHAKA"
+   ],
+   "title": "中村悠一に五条悟をお願いするらむち＆驚く一ノ瀬うるは/白波らむね/中村悠一/叶/SHAKA/ぶいすぽ/切り抜き/VCR STORY】#ショート#shorts",
+   "channel": "ぶいすぽ名鑑【切り抜き】",
+   "dur": 70
+  }
+ ],
+ "people": [
+  {
+   "name": "ギルくん",
+   "reading": "ぎるくん",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "たかやスペシャル",
+   "reading": "たかやすぺしゃる",
+   "alias": "たかスペ",
+   "char": "",
+   "romaji": "Takaya Special",
+   "affil": ""
+  },
+  {
+   "name": "ローレン・イロアス",
+   "reading": "ろーれんいろあす",
+   "alias": "ローレン",
+   "char": "",
+   "romaji": "Lauren Iroas",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "柊ツルギ",
+   "reading": "ひいらぎつるぎ",
+   "alias": "ツルギ",
+   "char": "",
+   "romaji": "Hiiragi Tsurugi",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "ボドカ",
+   "reading": "ぼどか",
+   "alias": "",
+   "char": "",
+   "romaji": "Vodka",
+   "affil": ""
+  },
+  {
+   "name": "イブラヒム",
+   "reading": "いぶらひむ",
+   "alias": "ヒム",
+   "char": "",
+   "romaji": "Ibrahim",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "わきを",
+   "reading": "わきを",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "千燈ゆうひ",
+   "reading": "",
+   "alias": "うひ",
+   "char": "",
+   "romaji": "",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "歌衣メイカ",
+   "reading": "うたいめいか",
+   "alias": "",
+   "char": "",
+   "romaji": "Utai Meika",
+   "affil": ""
+  },
+  {
+   "name": "小森めと",
+   "reading": "こもりめと",
+   "alias": "めと",
+   "char": "",
+   "romaji": "Komori Met",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "藍沢エマ",
+   "reading": "あいざわえま",
+   "alias": "エマ",
+   "char": "",
+   "romaji": "Aizawa Ema",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "紫宮るな",
+   "reading": "しのみやるな",
+   "alias": "",
+   "char": "",
+   "romaji": "Shinomiya Runa",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "空澄セナ",
+   "reading": "あすみせな",
+   "alias": "",
+   "char": "",
+   "romaji": "Asumi Sena",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "かみと",
+   "reading": "かみと",
+   "alias": "",
+   "char": "",
+   "romaji": "Kamito",
+   "affil": ""
+  },
+  {
+   "name": "SHAKA",
+   "reading": "しゃか",
+   "alias": "釈迦",
+   "char": "",
+   "romaji": "SHAKA",
+   "affil": "ZETA DIVISION"
+  },
+  {
+   "name": "兎咲ミミ",
+   "reading": "とさきみみ",
+   "alias": "みみたや",
+   "char": "",
+   "romaji": "Tosaki Mimi",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "椎名唯華",
+   "reading": "しいなゆいか",
+   "alias": "",
+   "char": "",
+   "romaji": "Shiina Yuika",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "笹木咲",
+   "reading": "ささきさく",
+   "alias": "",
+   "char": "",
+   "romaji": "Sasaki Saku",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "けっつん",
+   "reading": "けっつん",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "アステル・レダ",
+   "reading": "あすてるれだ",
+   "alias": "",
+   "char": "",
+   "romaji": "Astel Leda",
+   "affil": "ホロスターズ"
+  },
+  {
+   "name": "エクス・アルビオ",
+   "reading": "えくすあるびお",
+   "alias": "エビオ",
+   "char": "",
+   "romaji": "Ex Albio",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "ぺいんと",
+   "reading": "ぺいんと",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "叶",
+   "reading": "かなえ",
+   "alias": "",
+   "char": "",
+   "romaji": "Kanae",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "一ノ瀬うるは",
+   "reading": "いちのせうるは",
+   "alias": "のせさん",
+   "char": "",
+   "romaji": "Ichinose Uruha",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "白波らむね",
+   "reading": "しらなみらむね",
+   "alias": "らむち",
+   "char": "",
+   "romaji": "Shiranami Ramune",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "狂蘭メロコ",
+   "reading": "きょうらんめろこ",
+   "alias": "メロコ",
+   "char": "",
+   "romaji": "Kyoran Meloco",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "中村悠一",
+   "reading": "なかむらゆういち",
+   "alias": "",
+   "char": "",
+   "romaji": "Nakamura Yuichi",
+   "affil": "声優"
+  },
+  {
+   "name": "英リサ",
+   "reading": "はなぶさりさ",
+   "alias": "リサ",
+   "char": "",
+   "romaji": "Hanabusa Lisa",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "常闇トワ",
+   "reading": "とこやみとわ",
+   "alias": "トワ様",
+   "char": "",
+   "romaji": "Tokoyami Towa",
+   "affil": "ホロライブ"
+  },
+  {
+   "name": "蛇足",
+   "reading": "だそく",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "不破湊",
+   "reading": "ふわみなと",
+   "alias": "ふわっち",
+   "char": "",
+   "romaji": "Fuwa Minato",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "夕霧レイ",
+   "reading": "ゆうぎりれい",
+   "alias": "",
+   "char": "",
+   "romaji": "Yugiri Rei",
+   "affil": "ミリプロ"
+  },
+  {
+   "name": "そあら",
+   "reading": "そあら",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": "STPR"
+  },
+  {
+   "name": "ぷるる",
+   "reading": "ぷるる",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "しろまんた",
+   "reading": "しろまんた",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "Mondo",
+   "reading": "もんど",
+   "alias": "モンド",
+   "char": "",
+   "romaji": "Mondo",
+   "affil": "Crazy Raccoon"
+  },
+  {
+   "name": "VanilLa",
+   "reading": "ばにら",
+   "alias": "バニラ",
+   "char": "",
+   "romaji": "VanilLa",
+   "affil": "Crazy Raccoon"
+  },
+  {
+   "name": "花芽なずな",
+   "reading": "かがなずな",
+   "alias": "なずぴ",
+   "char": "",
+   "romaji": "Kaga Nazuna",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "橘ひなの",
+   "reading": "たちばなひなの",
+   "alias": "ひなーの",
+   "char": "",
+   "romaji": "Tachibana Hinano",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "AlphaAzur",
+   "reading": "あるふぁあずーる",
+   "alias": "",
+   "char": "",
+   "romaji": "AlphaAzur",
+   "affil": ""
+  },
+  {
+   "name": "おおはらMEN",
+   "reading": "おおはらめん",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": "ドズル社"
+  },
+  {
+   "name": "ハユン",
+   "reading": "はゆん",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "蝶屋はなび",
+   "reading": "ちょうやはなび",
+   "alias": "はなび",
+   "char": "",
+   "romaji": "Choya Hanabi",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "山黒音玄",
+   "reading": "やまぐろねくろ",
+   "alias": "",
+   "char": "",
+   "romaji": "Yamaguro Nekuro",
+   "affil": "あおぎり高校"
+  },
+  {
+   "name": "けんき",
+   "reading": "けんき",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "あじゃ",
+   "reading": "あじゃ",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "神楽めあ",
+   "reading": "かぐらめあ",
+   "alias": "",
+   "char": "",
+   "romaji": "Kagura Mea",
+   "affil": ""
+  },
+  {
+   "name": "ととみっくす",
+   "reading": "ととみっくす",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "ありさか",
+   "reading": "ありさか",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "きなこ",
+   "reading": "きなこ",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "銀城サイネ",
+   "reading": "ぎんじょうさいね",
+   "alias": "サイネ",
+   "char": "",
+   "romaji": "Ginjo Saine",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "rpr",
+   "reading": "あーるぴーあーる",
+   "alias": "",
+   "char": "",
+   "romaji": "rpr",
+   "affil": ""
+  },
+  {
+   "name": "魔界ノりりむ",
+   "reading": "まかいのりりむ",
+   "alias": "りりむ",
+   "char": "",
+   "romaji": "Makaino Ririmu",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "小柳ロウ",
+   "reading": "こやなぎろう",
+   "alias": "",
+   "char": "",
+   "romaji": "Koyanagi Rou",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "酒寄颯馬",
+   "reading": "さかよりそうま",
+   "alias": "",
+   "char": "",
+   "romaji": "Sakayori Soma",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "薬師寺メイ",
+   "reading": "やくしじめい",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "関優太",
+   "reading": "せきゆうた",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "ぷりっつ",
+   "reading": "ぷりっつ",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": "STPR"
+  },
+  {
+   "name": "飛良ひかり",
+   "reading": "",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": "あおぎり高校"
+  },
+  {
+   "name": "伊波ライ",
+   "reading": "いなみらい",
+   "alias": "",
+   "char": "",
+   "romaji": "Inami Rai",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "渋谷ハル",
+   "reading": "しぶやはる",
+   "alias": "渋ハル",
+   "char": "",
+   "romaji": "Shibuya Hal",
+   "affil": "ネオポルテ"
+  },
+  {
+   "name": "ハセシン",
+   "reading": "はせしん",
+   "alias": "",
+   "char": "",
+   "romaji": "HASESHIN",
+   "affil": ""
+  },
+  {
+   "name": "ralph",
+   "reading": "らるふ",
+   "alias": "ラルフ",
+   "char": "",
+   "romaji": "ralph",
+   "affil": ""
+  },
+  {
+   "name": "家入ポポ",
+   "reading": "いえいりぽぽ",
+   "alias": "ぽぽ",
+   "char": "",
+   "romaji": "Ieiri Popo",
+   "affil": "ななしいんく"
+  },
+  {
+   "name": "Mainy",
+   "reading": "",
+   "alias": "",
+   "char": "",
+   "romaji": "Mainy",
+   "affil": "Crazy Raccoon"
+  },
+  {
+   "name": "Pepper",
+   "reading": "ぺっぱー",
+   "alias": "",
+   "char": "",
+   "romaji": "Pepper",
+   "affil": ""
+  },
+  {
+   "name": "如月れん",
+   "reading": "きさらぎれん",
+   "alias": "",
+   "char": "",
+   "romaji": "Kisaragi Ren",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "白雪レイド",
+   "reading": "しらゆきれいど",
+   "alias": "",
+   "char": "",
+   "romaji": "Shirayuki Reid",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "あっきぃ",
+   "reading": "あっきぃ",
+   "alias": "からつけあっきぃ",
+   "char": "",
+   "romaji": "Akkii",
+   "affil": "STPR"
+  },
+  {
+   "name": "アマル",
+   "reading": "あまる",
+   "alias": "",
+   "char": "",
+   "romaji": "Amal",
+   "affil": "STPR"
+  },
+  {
+   "name": "夢野あかり",
+   "reading": "ゆめのあかり",
+   "alias": "あかりん",
+   "char": "",
+   "romaji": "Yumeno Akari",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "うるか",
+   "reading": "うるか",
+   "alias": "",
+   "char": "",
+   "romaji": "Uruca",
+   "affil": "Crazy Raccoon"
+  },
+  {
+   "name": "とおこ",
+   "reading": "とおこ",
+   "alias": "",
+   "char": "",
+   "romaji": "Toko",
+   "affil": "REJECT"
+  },
+  {
+   "name": "内田雄馬",
+   "reading": "うちだゆうま",
+   "alias": "",
+   "char": "",
+   "romaji": "Uchida Yuma",
+   "affil": "声優"
+  },
+  {
+   "name": "リグゼ",
+   "reading": "りぐぜ",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "BobSappAim",
+   "reading": "",
+   "alias": "",
+   "char": "",
+   "romaji": "BobSappAim",
+   "affil": ""
+  },
+  {
+   "name": "叢雲カゲツ",
+   "reading": "むらくもかげつ",
+   "alias": "カゲツ",
+   "char": "",
+   "romaji": "Murakumo Kagetsu",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "塚原大地",
+   "reading": "つかはらだいち",
+   "alias": "大地",
+   "char": "",
+   "romaji": "Tsukahara Daichi",
+   "affil": "にじさんじ"
+  },
+  {
+   "name": "おさでい",
+   "reading": "おさでい",
+   "alias": "",
+   "char": "",
+   "romaji": "Osadei",
+   "affil": "すにすて"
+  },
+  {
+   "name": "夜乃くろむ",
+   "reading": "やのくろむ",
+   "alias": "",
+   "char": "",
+   "romaji": "Yano Kuromu",
+   "affil": "ぶいすぽっ！"
+  },
+  {
+   "name": "メーメントヴァニタス",
+   "reading": "めーめんとゔぁにたす",
+   "alias": "",
+   "char": "",
+   "romaji": "",
+   "affil": ""
+  },
+  {
+   "name": "望月ほぐの",
+   "reading": "もちづきほぐの",
+   "alias": "",
+   "char": "",
+   "romaji": "Mochizuki Hoguno",
+   "affil": "ゆにれいど！"
+  }
+ ],
+ "updated": "2026-12-14"
+};
+let V=DATA.videos,P=DATA.people;
+const SHEET_BASE='https://docs.google.com/spreadsheets/d/e/2PACX-1vRojdlnpnD4cfvvBASBzI-NNb_DknAcp7AOZKMqEy4fIb55OWVuAFIYGeJCYIv9Inu1RmZhHf7CvbH_';
+const CSV_VIDEOS=SHEET_BASE+'/pub?gid=0&single=true&output=csv';
+const CSV_PEOPLE=SHEET_BASE+'/pub?gid=1283626267&single=true&output=csv';
+let pmap={};function rebuildPmap(){pmap={};P.forEach(p=>pmap[p.name]=p)}rebuildPmap();
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kata=s=>String(s||'').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
+function personKeys(p){return [p.name,p.reading,p.alias,p.char,p.romaji].filter(Boolean)}
+function matchPerson(p,q){q=kata(q.trim());if(!q)return true;return personKeys(p).some(k=>kata(k).includes(q))}
+function counts(name){let c=0,s=0;V.forEach(v=>{if(v.cast.includes(name))v.type==='ショート'?s++:c++});return{c,s}}
+function fmtDur(d){if(!d)return'';d=Math.round(d);const m=Math.floor(d/60),s=d%60;return m+':'+String(s).padStart(2,'0')}
+function card(v){
+ const short=v.type==='ショート';
+ const thumb=short?`https://i.ytimg.com/vi/${v.id}/oardefault.jpg`:`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
+ return `<article class="card ${short?'short':'clip'}">
+  <a class="thumb" href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${thumb}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'" alt="">
+  <span class="badge ${short?'shortb':'clip'}">${esc(v.type)}</span><span class="dur">${fmtDur(v.dur)}</span></a>
+  <div class="cbody"><a class="title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title||v.id)}</a>
+  <div class="meta2">${esc(v.day)}・${esc(v.date)}${v.channel?'・'+esc(v.channel):''}</div>
+  <div class="cast">${v.cast.map(n=>`<button class="chip" onclick="openPerson('${esc(n).replace(/'/g,"\\'")}')">${esc(n)}</button>`).join('')}</div></div></article>`;
+}
+function show(view){
+ ['videos','people','person','about'].forEach(x=>document.getElementById('view-'+x).style.display=x===view?'':'none');
+ ['videos','people','about'].forEach(x=>document.getElementById('nav-'+x).classList.toggle('on',x===view||(view==='person'&&x==='people')));
+ window.scrollTo(0,0);
+}
+function suggest(q){
+ const box=document.getElementById('sug');
+ if(!q.trim()){box.style.display='none';return}
+ const hits=P.filter(p=>matchPerson(p,q)).slice(0,8);
+ if(!hits.length){box.innerHTML='<button disabled>参加者候補はありません（タイトル検索は「検索」ボタンで）</button>';box.style.display='';return}
+ box.innerHTML=hits.map(p=>{const n=counts(p.name);return `<button onclick="hideSug();openPerson('${esc(p.name).replace(/'/g,"\\'")}')"><span><strong>${esc(p.name)}</strong> <span class="meta">${esc(p.reading)}${p.alias?'・'+esc(p.alias):''}</span></span><span class="meta">${esc(p.affil)} 切り抜き${n.c}・ショート${n.s}</span></button>`}).join('');
+ box.style.display='';
+}
+function hideSug(){document.getElementById('sug').style.display='none'}
+document.addEventListener('click',e=>{if(!e.target.closest('.searchrow'))hideSug()});
+function lenOk(v,f){if(!f||!v.dur)return true;const d=v.dur;return f==='s'?d<60:f==='m'?d>=60&&d<600:f==='l'?d>=600&&d<1800:d>=1800}
+function render(){
+ const q=document.getElementById('q').value.trim(),type=document.getElementById('f-type').value,day=document.getElementById('f-day').value,len=document.getElementById('f-len').value,sort=document.getElementById('f-sort').value;
+ let list=V.filter(v=>(!type||v.type===type)&&(!day||v.day===day)&&lenOk(v,len));
+ if(q){const names=new Set(P.filter(p=>matchPerson(p,q)).map(p=>p.name));const qq=kata(q);
+  list=list.filter(v=>kata(v.title).includes(qq)||v.cast.some(n=>names.has(n)||kata(n).includes(qq)));}
+ list.sort((a,b)=>sort==='old'?a.date.localeCompare(b.date):sort==='long'?(b.dur||0)-(a.dur||0):sort==='short'?(a.dur||0)-(b.dur||0):b.date.localeCompare(a.date));
+ document.getElementById('count').textContent=list.length+'件';
+ document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">該当する動画がありません。条件を変えてみてください。</div>';
+}
+function resetFilters(){['q'].forEach(id=>document.getElementById(id).value='');['f-type','f-day','f-len'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-sort').value='new';render()}
+function renderPeople(){
+ const q=document.getElementById('pq').value,aff=document.getElementById('f-affil').value;
+ const list=P.filter(p=>matchPerson(p,q)&&(!aff||p.affil===aff))
+  .sort((a,b)=>{const x=counts(a.name),y=counts(b.name);return (y.c+y.s)-(x.c+x.s)});
+ document.getElementById('pcount').textContent=list.length+'人';
+ document.getElementById('pgrid').innerHTML=list.length?list.map(p=>{const n=counts(p.name);return `<button class="pcard" onclick="openPerson('${esc(p.name).replace(/'/g,"\\'")}')"><div class="pname">${esc(p.name)}</div><div class="pread">${esc(p.reading)}${p.alias?'・'+esc(p.alias):''}${p.affil?'・'+esc(p.affil):''}</div><div class="meta2">切り抜き${n.c}本・ショート${n.s}本</div></button>`}).join(''):'<div class="empty">該当する参加者がいません。</div>';
+}
+let curPerson='',pairWith='',personType='';
+function openPerson(name){curPerson=name;pairWith='';personType='';
+ document.querySelectorAll('#person-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===''));
+ renderPerson();show('person');}
+function personTab(btn){personType=btn.dataset.t;document.querySelectorAll('#person-tabs button').forEach(b=>b.classList.toggle('on',b===btn));renderPerson()}
+function togglePair(name){pairWith=pairWith===name?'':name;renderPerson()}
+function renderPerson(){
+ const p=pmap[curPerson]||{name:curPerson};const n=counts(curPerson);
+ const co={};V.forEach(v=>{if(v.cast.includes(curPerson))v.cast.forEach(x=>{if(x!==curPerson)co[x]=(co[x]||0)+1})});
+ const top=Object.entries(co).sort((a,b)=>b[1]-a[1]).slice(0,12);
+ document.getElementById('person-head').innerHTML=`<h2><span class="gold">${esc(p.name)}</span></h2>
+ <p class="meta2">${esc(p.reading||'')}${p.alias?'・'+esc(p.alias):''}${p.affil?'・'+esc(p.affil):''}　切り抜き${n.c}本・ショート${n.s}本</p>
+ ${top.length?`<p style="margin:6px 0 4px"><strong>よく絡む相手</strong>（タップで2人の共演だけに絞り込み）</p><div class="cast">${top.map(([x,c])=>`<button class="chip ${pairWith===x?'on':''}" onclick="togglePair('${esc(x).replace(/'/g,"\\'")}')">${esc(x)}（${c}）</button>`).join('')}</div>`:''}
+ ${pairWith?`<p class="meta2">${esc(curPerson)} × ${esc(pairWith)} の共演を表示中</p>`:''}`;
+ let list=V.filter(v=>v.cast.includes(curPerson)&&(!pairWith||v.cast.includes(pairWith))&&(!personType||v.type===personType));
+ list.sort((a,b)=>b.date.localeCompare(a.date));
+ document.getElementById('person-grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">該当する動画がありません。</div>';
+}
+function buildFilters(){
+ const daySel=document.getElementById('f-day'),curDay=daySel.value;
+ const days=[...new Set(V.map(v=>v.day).filter(Boolean))].sort();
+ daySel.innerHTML='<option value="">すべて</option>'+days.map(d=>`<option>${esc(d)}</option>`).join('');
+ daySel.value=days.includes(curDay)?curDay:'';
+ const affSel=document.getElementById('f-affil'),curAff=affSel.value;
+ const affs=[...new Set(P.map(p=>p.affil).filter(Boolean))].sort();
+ affSel.innerHTML='<option value="">すべて</option>'+affs.map(a=>`<option>${esc(a)}</option>`).join('');
+ affSel.value=affs.includes(curAff)?curAff:'';
+ const c=V.filter(v=>v.type==='切り抜き').length,s=V.length-c;
+ document.getElementById('about-meta').textContent=`掲載数：切り抜き${c}本・ショート${s}本／参加者${P.length}人（${DATA.updated}時点）`;
+}
+function parseCSV(text){
+ const rows=[];let row=[],cell='',inQ=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(inQ){if(ch==='"'){if(text[i+1]==='"'){cell+='"';i++}else inQ=false}else cell+=ch}
+  else if(ch==='"')inQ=true;
+  else if(ch===','){row.push(cell);cell=''}
+  else if(ch==='\n'){row.push(cell);rows.push(row);row=[];cell=''}
+  else if(ch!=='\r')cell+=ch;}
+ if(cell!==''||row.length){row.push(cell);rows.push(row)}
+ return rows.filter(r=>r.some(c=>c.trim()!==''));
+}
+function ytId(url){const m=String(url).match(/(?:v=|shorts\/|youtu\.be\/)([A-Za-z0-9_-]{11})/);return m?m[1]:''}
+async function loadSheet(){
+ try{
+  const [rv,rp]=await Promise.all([fetch(CSV_VIDEOS,{cache:'no-store'}),fetch(CSV_PEOPLE,{cache:'no-store'})]);
+  if(!rv.ok||!rp.ok)throw new Error('sheet fetch failed');
+  const vrows=parseCSV(await rv.text()).slice(1);
+  const prows=parseCSV(await rp.text()).slice(1);
+  if(!vrows.length)throw new Error('empty sheet');
+  const known={};DATA.videos.forEach(v=>known[v.id]=v);
+  V=vrows.map(r=>{const url=(r[0]||'').trim(),id=ytId(url),k=known[id]||{};
+   return{id,url,type:(r[1]||'').trim()||k.type||'切り抜き',day:(r[2]||'').trim(),date:(r[3]||'').trim(),
+    cast:(r[4]||'').split(',').map(s=>s.trim()).filter(Boolean),
+    title:k.title||'',channel:k.channel||'',dur:k.dur||0}}).filter(v=>v.id);
+  P=prows.map(r=>({name:(r[0]||'').trim(),reading:(r[1]||'').trim(),alias:(r[2]||'').trim(),
+   char:(r[3]||'').trim(),romaji:(r[4]||'').trim(),affil:(r[5]||'').trim()})).filter(p=>p.name);
+  const names=new Set(P.map(p=>p.name));
+  V.forEach(v=>v.cast.forEach(n=>{if(!names.has(n)){names.add(n);P.push({name:n,reading:'',alias:'',char:'',romaji:'',affil:''})}}));
+  DATA.updated=new Date().toISOString().slice(0,10);
+  rebuildPmap();buildFilters();render();renderPeople();
+  if(curPerson)renderPerson();
+  fillTitles();
+ }catch(e){/* シート取得失敗時は埋め込みデータのまま表示 */}
+}
+async function fillTitles(){
+ const need=V.filter(v=>!v.title);
+ for(const v of need){
+  try{const r=await fetch('https://www.youtube.com/oembed?url='+encodeURIComponent(v.url)+'&format=json');
+   if(r.ok){const j=await r.json();v.title=j.title||'';v.channel=j.author_name||''}}catch(e){}
+ }
+ if(need.length){render();if(curPerson)renderPerson()}
+}
+buildFilters();render();renderPeople();show('videos');loadSheet();
+</script>
+</body>
+</html>
