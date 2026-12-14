@@ -82,7 +82,6 @@ footer{max-width:1080px;margin:0 auto;padding:8px 16px 32px;color:var(--sub);fon
   <p class="hint">参加者名は読み・愛称・ローマ字でも検索できます。入力すると参加者候補が出ます。</p>
  </div>
  <div class="panel filters">
-  <label>種別<select id="f-type" onchange="render()"><option value="">すべて</option><option>切り抜き</option><option>ショート</option></select></label>
   <label>Day<select id="f-day" onchange="render()"><option value="">すべて</option></select></label>
   <label>長さ<select id="f-len" onchange="render()"><option value="">すべて</option><option value="s">1分未満</option><option value="m">1〜10分</option><option value="l">10〜30分</option><option value="xl">30分以上</option></select></label>
   <label>並び順<select id="f-sort" onchange="render()"><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option><option value="short">短い順</option></select></label>
@@ -110,11 +109,6 @@ footer{max-width:1080px;margin:0 auto;padding:8px 16px 32px;color:var(--sub);fon
 <section id="view-person" style="display:none">
  <button class="reset" onclick="show('people')">← 参加者一覧へ戻る</button>
  <div class="panel" id="person-head" style="margin-top:10px"></div>
- <div class="tabs" id="person-tabs">
-  <button data-t="" class="on" onclick="personTab(this)">すべて</button>
-  <button data-t="切り抜き" onclick="personTab(this)">切り抜き</button>
-  <button data-t="ショート" onclick="personTab(this)">ショート</button>
- </div>
  <div class="grid" id="person-grid"></div>
 </section>
 
@@ -2326,7 +2320,7 @@ function card(v){
  const thumb=short?`https://i.ytimg.com/vi/${v.id}/oardefault.jpg`:`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
  return `<article class="card ${short?'short':'clip'}">
   <a class="thumb" href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${thumb}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'" alt="">
-  <span class="badge ${short?'shortb':'clip'}">${esc(v.type)}</span><span class="dur">${fmtDur(v.dur)}</span></a>
+  <span class="dur">${fmtDur(v.dur)}</span></a>
   <div class="cbody"><a class="title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title||v.id)}</a>
   <div class="meta2">${esc(v.day)}・${esc(v.date)}${v.channel?'・'+esc(v.channel):''}</div>
   <div class="cast">${v.cast.map(n=>`<button class="chip" onclick="openPerson('${esc(n).replace(/'/g,"\\'")}')">${esc(n)}</button>`).join('')}</div></div></article>`;
@@ -2341,44 +2335,41 @@ function suggest(q){
  if(!q.trim()){box.style.display='none';return}
  const hits=P.filter(p=>matchPerson(p,q)).slice(0,8);
  if(!hits.length){box.innerHTML='<button disabled>参加者候補はありません（タイトル検索は「検索」ボタンで）</button>';box.style.display='';return}
- box.innerHTML=hits.map(p=>{const n=counts(p.name);return `<button onclick="hideSug();openPerson('${esc(p.name).replace(/'/g,"\\'")}')"><span><strong>${esc(p.name)}</strong> <span class="meta">${esc(p.reading)}${p.alias?'・'+esc(p.alias):''}</span></span><span class="meta">${esc(p.affil)} 切り抜き${n.c}・ショート${n.s}</span></button>`}).join('');
+ box.innerHTML=hits.map(p=>{const n=counts(p.name);return `<button onclick="hideSug();openPerson('${esc(p.name).replace(/'/g,"\\'")}')"><span><strong>${esc(p.name)}</strong> <span class="meta">${esc(p.reading)}${p.alias?'・'+esc(p.alias):''}</span></span><span class="meta">${esc(p.affil)} 動画${n.c+n.s}本</span></button>`}).join('');
  box.style.display='';
 }
 function hideSug(){document.getElementById('sug').style.display='none'}
 document.addEventListener('click',e=>{if(!e.target.closest('.searchrow'))hideSug()});
 function lenOk(v,f){if(!f||!v.dur)return true;const d=v.dur;return f==='s'?d<60:f==='m'?d>=60&&d<600:f==='l'?d>=600&&d<1800:d>=1800}
 function render(){
- const q=document.getElementById('q').value.trim(),type=document.getElementById('f-type').value,day=document.getElementById('f-day').value,len=document.getElementById('f-len').value,sort=document.getElementById('f-sort').value;
- let list=V.filter(v=>(!type||v.type===type)&&(!day||v.day===day)&&lenOk(v,len));
+ const q=document.getElementById('q').value.trim(),day=document.getElementById('f-day').value,len=document.getElementById('f-len').value,sort=document.getElementById('f-sort').value;
+ let list=V.filter(v=>(!day||v.day===day)&&lenOk(v,len));
  if(q){const names=new Set(P.filter(p=>matchPerson(p,q)).map(p=>p.name));const qq=kata(q);
   list=list.filter(v=>kata(v.title).includes(qq)||v.cast.some(n=>names.has(n)||kata(n).includes(qq)));}
  list.sort((a,b)=>sort==='old'?a.date.localeCompare(b.date):sort==='long'?(b.dur||0)-(a.dur||0):sort==='short'?(a.dur||0)-(b.dur||0):b.date.localeCompare(a.date));
  document.getElementById('count').textContent=list.length+'件';
  document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">該当する動画がありません。条件を変えてみてください。</div>';
 }
-function resetFilters(){['q'].forEach(id=>document.getElementById(id).value='');['f-type','f-day','f-len'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-sort').value='new';render()}
+function resetFilters(){['q'].forEach(id=>document.getElementById(id).value='');['f-day','f-len'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-sort').value='new';render()}
 function renderPeople(){
  const q=document.getElementById('pq').value,aff=document.getElementById('f-affil').value;
  const list=P.filter(p=>matchPerson(p,q)&&(!aff||p.affil===aff))
   .sort((a,b)=>{const x=counts(a.name),y=counts(b.name);return (y.c+y.s)-(x.c+x.s)});
  document.getElementById('pcount').textContent=list.length+'人';
- document.getElementById('pgrid').innerHTML=list.length?list.map(p=>{const n=counts(p.name);return `<button class="pcard" onclick="openPerson('${esc(p.name).replace(/'/g,"\\'")}')"><div class="pname">${esc(p.name)}</div><div class="pread">${esc(p.reading)}${p.alias?'・'+esc(p.alias):''}${p.affil?'・'+esc(p.affil):''}</div><div class="meta2">切り抜き${n.c}本・ショート${n.s}本</div></button>`}).join(''):'<div class="empty">該当する参加者がいません。</div>';
+ document.getElementById('pgrid').innerHTML=list.length?list.map(p=>{const n=counts(p.name);return `<button class="pcard" onclick="openPerson('${esc(p.name).replace(/'/g,"\\'")}')"><div class="pname">${esc(p.name)}</div><div class="pread">${esc(p.reading)}${p.alias?'・'+esc(p.alias):''}${p.affil?'・'+esc(p.affil):''}</div><div class="meta2">動画${n.c+n.s}本</div></button>`}).join(''):'<div class="empty">該当する参加者がいません。</div>';
 }
-let curPerson='',pairWith='',personType='';
-function openPerson(name){curPerson=name;pairWith='';personType='';
- document.querySelectorAll('#person-tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===''));
- renderPerson();show('person');}
-function personTab(btn){personType=btn.dataset.t;document.querySelectorAll('#person-tabs button').forEach(b=>b.classList.toggle('on',b===btn));renderPerson()}
+let curPerson='',pairWith='';
+function openPerson(name){curPerson=name;pairWith='';renderPerson();show('person');}
 function togglePair(name){pairWith=pairWith===name?'':name;renderPerson()}
 function renderPerson(){
  const p=pmap[curPerson]||{name:curPerson};const n=counts(curPerson);
  const co={};V.forEach(v=>{if(v.cast.includes(curPerson))v.cast.forEach(x=>{if(x!==curPerson)co[x]=(co[x]||0)+1})});
  const top=Object.entries(co).sort((a,b)=>b[1]-a[1]).slice(0,12);
  document.getElementById('person-head').innerHTML=`<h2><span class="gold">${esc(p.name)}</span></h2>
- <p class="meta2">${esc(p.reading||'')}${p.alias?'・'+esc(p.alias):''}${p.affil?'・'+esc(p.affil):''}　切り抜き${n.c}本・ショート${n.s}本</p>
+ <p class="meta2">${esc(p.reading||'')}${p.alias?'・'+esc(p.alias):''}${p.affil?'・'+esc(p.affil):''}　動画${n.c+n.s}本</p>
  ${top.length?`<p style="margin:6px 0 4px"><strong>よく絡む相手</strong>（タップで2人の共演だけに絞り込み）</p><div class="cast">${top.map(([x,c])=>`<button class="chip ${pairWith===x?'on':''}" onclick="togglePair('${esc(x).replace(/'/g,"\\'")}')">${esc(x)}（${c}）</button>`).join('')}</div>`:''}
  ${pairWith?`<p class="meta2">${esc(curPerson)} × ${esc(pairWith)} の共演を表示中</p>`:''}`;
- let list=V.filter(v=>v.cast.includes(curPerson)&&(!pairWith||v.cast.includes(pairWith))&&(!personType||v.type===personType));
+ let list=V.filter(v=>v.cast.includes(curPerson)&&(!pairWith||v.cast.includes(pairWith)));
  list.sort((a,b)=>b.date.localeCompare(a.date));
  document.getElementById('person-grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">該当する動画がありません。</div>';
 }
@@ -2392,7 +2383,7 @@ function buildFilters(){
  affSel.innerHTML='<option value="">すべて</option>'+affs.map(a=>`<option>${esc(a)}</option>`).join('');
  affSel.value=affs.includes(curAff)?curAff:'';
  const c=V.filter(v=>v.type==='切り抜き').length,s=V.length-c;
- document.getElementById('about-meta').textContent=`掲載数：切り抜き${c}本・ショート${s}本／参加者${P.length}人（${DATA.updated}時点）`;
+ document.getElementById('about-meta').textContent=`掲載数：動画${V.length}本／参加者${P.length}人（${DATA.updated}時点）`;
 }
 function parseCSV(text){
  const rows=[];let row=[],cell='',inQ=false;
