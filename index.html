@@ -45,8 +45,10 @@ h2 .gold{border-bottom:2px solid var(--gold)}
 .chip{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer;color:var(--pine2)}
 .chip:hover{border-color:var(--gold)}.chip.on{background:var(--pine);color:#fff}
 .chip.more{border-style:dashed;color:var(--sub)}
-.seenbtn{position:absolute;top:6px;left:6px;z-index:2;border:1px solid rgba(255,255,255,.7);cursor:pointer;font-family:inherit;background:rgba(15,15,15,.9);color:#fff;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 1px 5px rgba(0,0,0,.45)}
-.seenbtn.on{background:var(--pine);border-color:rgba(255,255,255,.85)}
+.seenbtn{flex:none;border:0;cursor:pointer;font-family:inherit;background:#111;color:#fff;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.metarow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.metarow .meta2{flex:1;min-width:0}
+.seenbtn.on{background:var(--pine)}
 .card.seen .thumb img{opacity:.45}
 .card.seen .title{color:var(--sub)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
@@ -2319,7 +2321,7 @@ const SEEN_KEY='261213vcrstory:seen';
 let seenSet=new Set();try{seenSet=new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||'[]'))}catch(e){}
 function toggleSeen(id,btn){seenSet.has(id)?seenSet.delete(id):seenSet.add(id);try{localStorage.setItem(SEEN_KEY,JSON.stringify([...seenSet]))}catch(e){}
  const on=seenSet.has(id),cardEl=btn.closest('.card');cardEl.classList.toggle('seen',on);btn.classList.toggle('on',on);btn.textContent=on?'✓ 視聴済み':'視聴済みにする';btn.setAttribute('aria-pressed',on);
- if(document.getElementById('f-seen').value)render();}
+ if(document.getElementById('f-seen').value){render();if(curPerson)renderPerson();}}
 function toggleCast(btn){const box=btn.closest('.cast'),open=box.classList.toggle('open');
  box.querySelectorAll('.chip.extra').forEach(c=>c.style.display=open?'':'none');
  btn.textContent=open?'閉じる':btn.dataset.label;}
@@ -2339,11 +2341,10 @@ function card(v){
   +(v.cast.length>4?v.cast.slice(4).map(n=>chip(n).replace('class="chip"','class="chip extra" style="display:none"')).join('')
    +`<button class="chip more" data-label="他${v.cast.length-4}名" onclick="toggleCast(this)">他${v.cast.length-4}名</button>`:'');
  return `<article class="card ${short?'short':'clip'}${seen?' seen':''}">
-  <button class="seenbtn${seen?' on':''}" aria-pressed="${seen}" onclick="toggleSeen('${v.id}',this)">${seen?'✓ 視聴済み':'視聴済みにする'}</button>
   <a class="thumb" href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${thumb}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'" alt="">
   <span class="dur">${fmtDur(v.dur)}</span></a>
   <div class="cbody"><a class="title" title="${esc(v.title||'')}" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title||'タイトル取得中…')}</a>
-  <div class="meta2">${esc(v.day)}・${esc(v.date)}${v.channel?'・'+esc(v.channel):''}</div>
+  <div class="metarow"><button class="seenbtn${seen?' on':''}" aria-pressed="${seen}" onclick="toggleSeen('${v.id}',this)">${seen?'✓ 視聴済み':'視聴済みにする'}</button><div class="meta2">${[v.day,v.date,v.channel].filter(Boolean).map(esc).join('・')}</div></div>
   <div class="cast">${castHtml}</div></div></article>`;
 }
 function show(view){
