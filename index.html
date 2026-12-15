@@ -31,7 +31,7 @@ h2 .gold{border-bottom:2px solid var(--gold)}
 .filters select{padding:7px;border:1px solid #b9b09a;border-radius:3px;background:#fff}
 .count{margin-left:auto;font-weight:700}.reset{background:none;border:0;color:var(--red);cursor:pointer;text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
 .card.short{max-width:240px}
 .thumb{display:block;position:relative;background:#222}.thumb img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .card.short .thumb img{aspect-ratio:9/13}
@@ -39,11 +39,16 @@ h2 .gold{border-bottom:2px solid var(--gold)}
 .badge.clip{background:var(--red)}.badge.shortb{background:var(--pine)}
 .dur{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:11px;padding:1px 6px;border-radius:2px}
 .cbody{padding:9px 11px 11px;display:flex;flex-direction:column;gap:5px;flex:1}
-.title{font-weight:700;color:var(--ink);text-decoration:none;font-size:14px}.title:hover{text-decoration:underline}
+.title{font-weight:700;color:var(--ink);text-decoration:none;font-size:14px;line-height:1.45;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:anywhere;min-height:2.9em}.title:hover{text-decoration:underline}
 .meta2{color:var(--sub);font-size:12px}
 .cast{display:flex;flex-wrap:wrap;gap:4px;margin-top:auto}
 .chip{border:1px solid var(--line);background:var(--cream);border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer;color:var(--pine2)}
 .chip:hover{border-color:var(--gold)}.chip.on{background:var(--pine);color:#fff}
+.chip.more{border-style:dashed;color:var(--sub)}
+.seenbtn{position:absolute;top:6px;left:6px;z-index:2;border:1px solid rgba(255,255,255,.7);cursor:pointer;font-family:inherit;background:rgba(15,15,15,.9);color:#fff;padding:7px 13px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 1px 5px rgba(0,0,0,.45)}
+.seenbtn.on{background:var(--pine);border-color:rgba(255,255,255,.85)}
+.card.seen .thumb img{opacity:.45}
+.card.seen .title{color:var(--sub)}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .pcard{background:#fff;border:1px solid var(--line);border-radius:4px;padding:11px 13px;cursor:pointer;text-align:left;width:100%}
 .pcard:hover{border-color:var(--gold)}.pname{font-weight:700;font-size:16px}.pread{color:var(--sub);font-size:12px}
@@ -84,6 +89,7 @@ footer{max-width:1080px;margin:0 auto;padding:8px 16px 32px;color:var(--sub);fon
  <div class="panel filters">
   <label>Day<select id="f-day" onchange="render()"><option value="">すべて</option></select></label>
   <label>長さ<select id="f-len" onchange="render()"><option value="">すべて</option><option value="s">1分未満</option><option value="m">1〜10分</option><option value="l">10〜30分</option><option value="xl">30分以上</option></select></label>
+  <label>視聴<select id="f-seen" onchange="render()"><option value="">すべて</option><option value="unseen">未視聴</option><option value="seen">視聴済み</option></select></label>
   <label>並び順<select id="f-sort" onchange="render()"><option value="new">新しい順</option><option value="old">古い順</option><option value="long">長い順</option><option value="short">短い順</option></select></label>
   <span class="count" id="count"></span>
   <button class="reset" onclick="resetFilters()">条件リセット</button>
@@ -119,6 +125,7 @@ footer{max-width:1080px;margin:0 auto;padding:8px 16px 32px;color:var(--sub);fon
   <p>動画は再アップロードしておらず、すべてYouTubeへのリンクです。サムネイルもYouTubeのものを利用しています。</p>
   <p>掲載基準：60分を超える動画は掲載しません。切り抜きを禁止している参加者については、本人視点由来の切り抜きは掲載しません（他者視点に登場するものは掲載する場合があります）。</p>
   <p>掲載の削除・修正のご依頼は、管理者のX（<a href="https://x.com/e0gamexxx" target="_blank" rel="noopener">@e0gamexxx</a>）までご連絡ください。確認のうえ速やかに対応します。</p>
+  <p>「視聴済み」の印は、このブラウザの中だけに保存されます（他の端末とは共有されません）。</p>
   <p class="meta2" id="about-meta"></p>
  </div>
 </section>
@@ -2308,6 +2315,14 @@ let V=DATA.videos,P=DATA.people;
 const SHEET_BASE='https://docs.google.com/spreadsheets/d/e/2PACX-1vRojdlnpnD4cfvvBASBzI-NNb_DknAcp7AOZKMqEy4fIb55OWVuAFIYGeJCYIv9Inu1RmZhHf7CvbH_';
 const CSV_VIDEOS=SHEET_BASE+'/pub?gid=0&single=true&output=csv';
 const CSV_PEOPLE=SHEET_BASE+'/pub?gid=1283626267&single=true&output=csv';
+const SEEN_KEY='261213vcrstory:seen';
+let seenSet=new Set();try{seenSet=new Set(JSON.parse(localStorage.getItem(SEEN_KEY)||'[]'))}catch(e){}
+function toggleSeen(id,btn){seenSet.has(id)?seenSet.delete(id):seenSet.add(id);try{localStorage.setItem(SEEN_KEY,JSON.stringify([...seenSet]))}catch(e){}
+ const on=seenSet.has(id),cardEl=btn.closest('.card');cardEl.classList.toggle('seen',on);btn.classList.toggle('on',on);btn.textContent=on?'✓ 視聴済み':'視聴済みにする';btn.setAttribute('aria-pressed',on);
+ if(document.getElementById('f-seen').value)render();}
+function toggleCast(btn){const box=btn.closest('.cast'),open=box.classList.toggle('open');
+ box.querySelectorAll('.chip.extra').forEach(c=>c.style.display=open?'':'none');
+ btn.textContent=open?'閉じる':btn.dataset.label;}
 let pmap={};function rebuildPmap(){pmap={};P.forEach(p=>pmap[p.name]=p)}rebuildPmap();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kata=s=>String(s||'').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60));
@@ -2318,12 +2333,18 @@ function fmtDur(d){if(!d)return'';d=Math.round(d);const m=Math.floor(d/60),s=d%6
 function card(v){
  const short=v.type==='ショート';
  const thumb=short?`https://i.ytimg.com/vi/${v.id}/oardefault.jpg`:`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`;
- return `<article class="card ${short?'short':'clip'}">
+ const seen=seenSet.has(v.id);
+ const chip=n=>`<button class="chip" onclick="openPerson('${esc(n).replace(/'/g,"\\'")}')">${esc(n)}</button>`;
+ const castHtml=v.cast.slice(0,4).map(chip).join('')
+  +(v.cast.length>4?v.cast.slice(4).map(n=>chip(n).replace('class="chip"','class="chip extra" style="display:none"')).join('')
+   +`<button class="chip more" data-label="他${v.cast.length-4}名" onclick="toggleCast(this)">他${v.cast.length-4}名</button>`:'');
+ return `<article class="card ${short?'short':'clip'}${seen?' seen':''}">
+  <button class="seenbtn${seen?' on':''}" aria-pressed="${seen}" onclick="toggleSeen('${v.id}',this)">${seen?'✓ 視聴済み':'視聴済みにする'}</button>
   <a class="thumb" href="${esc(v.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${thumb}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'" alt="">
   <span class="dur">${fmtDur(v.dur)}</span></a>
-  <div class="cbody"><a class="title" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title||v.id)}</a>
+  <div class="cbody"><a class="title" title="${esc(v.title||'')}" href="${esc(v.url)}" target="_blank" rel="noopener">${esc(v.title||'タイトル取得中…')}</a>
   <div class="meta2">${esc(v.day)}・${esc(v.date)}${v.channel?'・'+esc(v.channel):''}</div>
-  <div class="cast">${v.cast.map(n=>`<button class="chip" onclick="openPerson('${esc(n).replace(/'/g,"\\'")}')">${esc(n)}</button>`).join('')}</div></div></article>`;
+  <div class="cast">${castHtml}</div></div></article>`;
 }
 function show(view){
  ['videos','people','person','about'].forEach(x=>document.getElementById('view-'+x).style.display=x===view?'':'none');
@@ -2342,15 +2363,15 @@ function hideSug(){document.getElementById('sug').style.display='none'}
 document.addEventListener('click',e=>{if(!e.target.closest('.searchrow'))hideSug()});
 function lenOk(v,f){if(!f||!v.dur)return true;const d=v.dur;return f==='s'?d<60:f==='m'?d>=60&&d<600:f==='l'?d>=600&&d<1800:d>=1800}
 function render(){
- const q=document.getElementById('q').value.trim(),day=document.getElementById('f-day').value,len=document.getElementById('f-len').value,sort=document.getElementById('f-sort').value;
- let list=V.filter(v=>(!day||v.day===day)&&lenOk(v,len));
+ const q=document.getElementById('q').value.trim(),day=document.getElementById('f-day').value,len=document.getElementById('f-len').value,sort=document.getElementById('f-sort').value,seenF=document.getElementById('f-seen').value;
+ let list=V.filter(v=>(!day||v.day===day)&&lenOk(v,len)&&(!seenF||(seenF==='seen'?seenSet.has(v.id):!seenSet.has(v.id))));
  if(q){const names=new Set(P.filter(p=>matchPerson(p,q)).map(p=>p.name));const qq=kata(q);
   list=list.filter(v=>kata(v.title).includes(qq)||v.cast.some(n=>names.has(n)||kata(n).includes(qq)));}
  list.sort((a,b)=>sort==='old'?a.date.localeCompare(b.date):sort==='long'?(b.dur||0)-(a.dur||0):sort==='short'?(a.dur||0)-(b.dur||0):b.date.localeCompare(a.date));
  document.getElementById('count').textContent=list.length+'件';
  document.getElementById('grid').innerHTML=list.length?list.map(card).join(''):'<div class="empty">該当する動画がありません。条件を変えてみてください。</div>';
 }
-function resetFilters(){['q'].forEach(id=>document.getElementById(id).value='');['f-day','f-len'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-sort').value='new';render()}
+function resetFilters(){['q'].forEach(id=>document.getElementById(id).value='');['f-day','f-len','f-seen'].forEach(id=>document.getElementById(id).value='');document.getElementById('f-sort').value='new';render()}
 function renderPeople(){
  const q=document.getElementById('pq').value,aff=document.getElementById('f-affil').value;
  const list=P.filter(p=>matchPerson(p,q)&&(!aff||p.affil===aff))
@@ -2420,12 +2441,22 @@ async function loadSheet(){
  }catch(e){/* シート取得失敗時は埋め込みデータのまま表示 */}
 }
 async function fillTitles(){
+ let cache={};
+ try{cache=JSON.parse(localStorage.getItem('vcr-titles-v1')||'{}')}catch(e){}
+ V.forEach(v=>{if(!v.title&&cache[v.id]){v.title=cache[v.id].t||'';v.channel=cache[v.id].c||''}});
  const need=V.filter(v=>!v.title);
- for(const v of need){
-  try{const r=await fetch('https://www.youtube.com/oembed?url='+encodeURIComponent(v.url)+'&format=json');
-   if(r.ok){const j=await r.json();v.title=j.title||'';v.channel=j.author_name||''}}catch(e){}
+ if(!need.length)return;
+ render();if(curPerson)renderPerson();
+ const BATCH=12;
+ for(let i=0;i<need.length;i+=BATCH){
+  await Promise.all(need.slice(i,i+BATCH).map(async v=>{
+   try{const r=await fetch('https://www.youtube.com/oembed?url='+encodeURIComponent(v.url)+'&format=json');
+    if(r.ok){const j=await r.json();v.title=j.title||'';v.channel=j.author_name||'';
+     if(v.title)cache[v.id]={t:v.title,c:v.channel}}}catch(e){}
+  }));
+  try{localStorage.setItem('vcr-titles-v1',JSON.stringify(cache))}catch(e){}
+  render();if(curPerson)renderPerson();
  }
- if(need.length){render();if(curPerson)renderPerson()}
 }
 buildFilters();render();renderPeople();show('videos');loadSheet();
 </script>
